@@ -23,7 +23,7 @@
 |---|---|---|
 | Overall | 400 mm (15.75 in) tall: Ø 33 orb, Ø 27.8 handle, Ø 35.2 ferrule | 22 × 10.6 × 23.5 head on 42 mm prongs (65.5 tall): Grove-probe size, at the hosts' request |
 | Position in the model | at the origin, standing on its ferrule, front −Y | at x +75, prong tips on z 0, emblem −Y |
-| Parts | walnut shaft (front + back clamshell, split on the XZ plane), gold ferrule (screwed to the board's foot), gold collar, solid acrylic orb, curved screen bezel + thick black cover lens, gold sprout button with a stem, gold vines + leaves (moulded relief, kept as separate bodies) | front shell (face plate + sides + floor), back cover (coin door, split at the back seam), two hollow prong sleeves, two pill light-pipe plugs, gold emblem |
+| Parts | walnut shaft (front + back clamshell, split on the XZ plane), gold ferrule (screwed to the board's foot), gold collar, solid acrylic orb, curved screen bezel + thick black cover lens, gold sprout button with a stem, gold vines + leaves (moulded relief, kept as separate bodies) | front shell (face plate + sides + floor), back cover (coin door, split at the back seam), two prong sleeves (potted solid round the tines), two pill light-pipe plugs, gold emblem |
 | Wall | shaft 1.6, ferrule 1.8 | 1.2 |
 
 Bodies named `Shaft (1)` and `Head (1)` are the front pieces of the split (Solidcraft's naming): `Shaft` / `Head` are the back half and the back cover.
@@ -53,7 +53,7 @@ Bodies named `Shaft (1)` and `Head (1)` are the front pieces of the split (Solid
 - **NFC coil:** Ø14 on the inside of the face plate, behind the emblem.
 - **Coin cell:** a CR1220 in its holder on the board's back face; the back cover is the coin door (split at y +3.7, 0.5 clear of the holder).
 - **Pills on top:** vents with smoked plugs. The light sensor was dropped: the ATtiny's timer paces the readings, which still meets the brief's "timer or light sensor".
-- **Prong sleeves:** pale glass-filled nylon, not steel, which would shield the electrodes.
+- **Prong sleeves:** pale grey **PETG** (or PP), **potted solid** round the tines, with **0.6 mm over each electrode face** (0.45 wall + 0.15 potting; sleeves 4.8 × 2.2). Stage 5 found hollow nylon sleeves hurt the reading: an air gap round each tine, nylon taking up 2–3 % water, and water wicking into the slot. The hosts chose to keep the sleeves' look (2026-11-26) over bare tines. Not steel, which would shield the electrodes.
 
 ## Build
 

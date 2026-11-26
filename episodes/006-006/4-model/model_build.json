@@ -4148,7 +4148,7 @@
     "plane": {
      "origin": [
       0,
-      0.2,
+      0.0,
       0
      ],
      "x_dir": [
@@ -4201,7 +4201,7 @@
    "command": "solid.extrude",
    "params": {
     "sketch": "prong L",
-    "distance": 2.6,
+    "distance": 2.2,
     "name": "prong L ext",
     "body_name": "Prong L",
     "operation": "new"
@@ -4213,7 +4213,7 @@
     "plane": {
      "origin": [
       0,
-      0.2,
+      0.0,
       0
      ],
      "x_dir": [
@@ -4266,7 +4266,7 @@
    "command": "solid.extrude",
    "params": {
     "sketch": "prong R",
-    "distance": 2.6,
+    "distance": 2.2,
     "name": "prong R ext",
     "body_name": "Prong R",
     "operation": "new"

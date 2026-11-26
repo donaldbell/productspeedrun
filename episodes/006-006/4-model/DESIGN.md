@@ -90,7 +90,7 @@ A torch, a tube, a pen or a straight cone. A sci-fi gadget with a flat face. A w
 |---|---|---|
 | S1 | **Plain rounded-square head**, a touch taller than wide (H : W ≈ 1.06), about half as thick as it is wide, with soft radiused corners and edges. Pewter grey. | Three rounded-rectangle extrusions (front, top, side views) intersected: a soft box. |
 | S2 | **Leaf-sprout emblem** in relief, centred on the front face, ≈ 0.45 of the head's width. The same sprout as the wand's button, so the two read as one product. | The button's sprout sketch (ellipse leaves + stem), extruded 0.6 proud. Antique gold, to tie it to the wand (the concept draws it in the head's grey). |
-| S3 | **Two parallel prongs** with chisel-pointed tips, pale grey (glass-filled nylon sleeves over the board's tines: steel would shield the capacitive sensing), ≈ 1.7 × the head's height long, spaced ≈ 0.55 of the head's width apart (centres), each ≈ 0.16 of the width wide and thin. | Front-view outline (straight sides, pointed tip) extruded through their thickness. |
+| S3 | **Two parallel prongs** with chisel-pointed tips, pale grey (PETG sleeves potted solid over the board's tines, 0.6 mm over the electrodes: steel would shield the capacitive sensing, nylon drifts with water), ≈ 1.7 × the head's height long, spaced ≈ 0.55 of the head's width apart (centres), each ≈ 0.16 of the width wide and thin. | Front-view outline (straight sides, pointed tip) extruded through their thickness. |
 | S4 | **Parting lines:** the control drawing's side view shows a seam ≈ 2 mm in from the front face and another ≈ 2 mm in from the back (a face plate and a back cover). | Two shallow grooves running round the head. The back cover is the coin-cell door. |
 | S5 | **Two small pill windows on the top face** (control drawing top view), at ±0.22 of the width. | Dark smoked pill lenses, slightly recessed: breather vents. (The light sensor was dropped at Grove size: the ATtiny's timer paces the readings.) |
 | S6 | **Nothing else.** No screen, no button, no port, no light on the outside: "plain, standard-looking, nothing fancy". | — |
@@ -100,7 +100,7 @@ A torch, a tube, a pen or a straight cone. A sci-fi gadget with a flat face. A w
 - Head W : H : T ≈ 1 : 1.06 : 0.48. Corner radius (front view) ≈ 0.19 W.
 - Prongs: length ≈ 1.65–1.85 × the head's height; outer edges span 0.71 W; each 0.16 W wide; tip taper ≈ 0.27 W long; thickness ≈ 0.08 W.
 
-**Scaled:** head **22 × 23.5 × 10.6 mm**, prongs **42 mm** below the head (4.8 wide, 2.6 thick, 6 mm chisel tips, centres 12 mm apart), 65.5 mm tall overall: the size of Seeed's Grove moisture probe, at the hosts' request (2026-11-25; the first pass was 32 × 34 × 15.5 on 58 mm prongs). The head holds a small custom board (ATtiny + NTAG tag) with a CR1220 behind it and the tag's coil behind the emblem.
+**Scaled:** head **22 × 23.5 × 10.6 mm**, prongs **42 mm** below the head (4.8 wide, 2.2 thick, 6 mm chisel tips, centres 12 mm apart), 65.5 mm tall overall: the size of Seeed's Grove moisture probe, at the hosts' request (2026-11-25; the first pass was 32 × 34 × 15.5 on 58 mm prongs). The head holds a small custom board (ATtiny + NTAG tag) with a CR1220 behind it and the tag's coil behind the emblem.
 
 ### Silhouettes (0–1 boxes)
 
@@ -148,7 +148,7 @@ Filled in after each `tools/form/compare.py` pass. ✓ reads, partly, ✗ doesn'
 | W9 carved walnut | partly: colour only | partly | partly: colour only; the carving is left to the render and the paint | partly (as pass 3) |
 | S1 rounded-square head | ✓ | ✓ | ✓ | ✓ |
 | S2 sprout emblem | ✓ | ✓ | ✓ | ✓ |
-| S3 two pointed prongs | ✓ | ✓ | ✓ | ✓ (2.8 thick: hollow sleeves for the board's tines) |
+| S3 two pointed prongs | ✓ | ✓ | ✓ | ✓ (2.2 thick: potted PETG sleeves over the board's tines) |
 | S4 seams | ✓ | ✓ | ✓ | ✓ (the back one is the coin door's real split) |
 | S5 top pills | ✓ | ✓ | ✓ | ✓ |
 

@@ -62,7 +62,7 @@ HZ0 = 42.0                      # head bottom = prong length below it
 S_WALL = 1.2                    # head wall
 TINE_W = 3.2                    # the board's tines (fit.json outline), inside the prong sleeves
 PRONG_DX = 6.0                  # prong centres at SX +- this (concept 0.55 W apart; 8 mm gap like the Grove probe)
-PRONG_W, PRONG_T = TINE_W + 1.6, 2.6
+PRONG_W, PRONG_T = TINE_W + 1.6, 2.2   # 2.2 thick: 0.45 PETG + 0.15 potting = 0.6 over each electrode face (hosts, 2026-11-26)
 HR_F, HR_S = 0.19 * HW, 0.23 * HT                 # corner radii: front view, side/top views
 SEAM_IN = max(1.6, 0.13 * HT)                     # seams this far in from the front and back faces
 PILL_X, PILL_L, PILL_W = 0.22 * HW, 0.24 * HW, max(1.5, 0.07 * HW)
@@ -388,7 +388,7 @@ for tag, xc in (("L", SX - PRONG_DX), ("R", SX + PRONG_DX)):
                              P(xc + pw, TIP), P(xc, 0), P(xc - pw, TIP)], closed=True)
     c("sketch.finish")
     c("solid.extrude", sketch=f"prong {tag}", distance=PRONG_T, name=f"prong {tag} ext", body_name=f"Prong {tag}")
-    color(f"Prong {tag}", "#c9cdd1")      # pale grey glass-filled nylon sleeves (steel would shield the capacitive tines)
+    color(f"Prong {tag}", "#c9cdd1")      # pale grey PETG sleeves, potted solid round the tines (steel would shield them; nylon absorbs water)
 
 # ==================================================================================================================
 # ENGINEERING (not in --blockout): hollow shells, splits, openings, board mounting, stand-ins from fit.json
@@ -573,7 +573,7 @@ if not BLOCKOUT:
         c("sketch.rectangle.two_point", p0=P(xc - TINE_W / 2 - 0.2, PRONG_Y - 0.65), p1=P(xc + TINE_W / 2 + 0.2, PRONG_Y + 0.65))
     c("sketch.finish")
     c("solid.extrude", sketch="tine slots", distance=IN + 1.0, operation="cut", targets=["Head"], name="tine slots cut")
-    # prong sleeves: a 1.3 x 4.0 slot from just below the tine's end up through the top
+    # prong sleeves: a 1.3 x 3.6 slot from just below the tine's end up through the top, potted solid in assembly
     tine_bot = max(spt((0, min(p[1] for p in FS.outline_pts())))[2], 0.275 * HW + 1.5)   # slots stay above the tips' taper
     c("sketch.create", plane=FRONT(PRONG_Y + 0.65), name="sleeve slots")
     for xc in (SX - PRONG_DX, SX + PRONG_DX):

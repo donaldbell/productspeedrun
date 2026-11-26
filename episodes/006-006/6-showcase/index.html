@@ -118,6 +118,18 @@
 .pl-strip img { position: absolute; left: 50%; top: 50%; width: 145.4cqw; height: 100cqw; max-width: none; transform: translate(-50%, -50%) rotate(90deg); }
 .pl-cap { font-size: 14px; color: var(--muted); margin: 0; }
 .pl-bom + .pl-bom { margin-top: 12px; }
+/* Episode Short (in "How we got here"): a vertical local poster; YouTube only loads on press */
+.hl-video { margin: 0 0 calc(var(--gap) * 1.5); display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: var(--gap); align-items: end; }
+.hl-video-frame { position: relative; aspect-ratio: 9 / 16; border-radius: var(--r-lg); overflow: hidden; border: 1px solid var(--line); background: #000; }
+.hl-video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.hl-video-play { position: absolute; inset: 0; display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
+.hl-video-play img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.hl-video-icon { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); filter: drop-shadow(0 2px 8px rgba(0,0,0,.4)); transition: transform .15s; }
+.hl-video-play:hover .hl-video-icon, .hl-video-play:focus-visible .hl-video-icon { transform: translate(-50%, -50%) scale(1.1); }
+.hl-video-play:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+.hl-video figcaption { font-size: 14px; color: var(--muted); max-width: 46ch; }
+.hl-video figcaption a { color: var(--accent-ink); }
+@media (max-width: 600px) { .hl-video { grid-template-columns: minmax(0, 280px); } }
 </style>
 <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js"></script>
 <script type="module" src="../../../kit/series-bar.js"></script>
@@ -331,6 +343,15 @@
         <h2>How we got here</h2>
         <p>In each episode of Product Speedrun, two hosts roll random ingredients and race the idea to a showcase concept. This roll was NFC, soil moisture, a snow globe, a vintage radio and "works fully offline". In the brainstorm the snow globe shrank into a crystal ball on a wizard's wand, the vintage radio loosened into warm walnut and brass, and a voice journal arrived because Jordan wanted to note things like "it has mites". The name nods to Mort Garson's 1976 album of synth music for plants.</p>
       </div>
+      <figure class="hl-video">
+        <div class="hl-video-frame">
+          <button type="button" class="hl-video-play" data-video="kVOMN58skh8" aria-label="Play the episode 006 Short (loads YouTube)">
+            <img src="short.jpg" alt="" width="540" height="960" loading="lazy">
+            <span class="hl-video-icon" aria-hidden="true"><svg viewBox="0 0 68 48" width="68" height="48"><path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.3.3 34 .3 34 .3s-21.3 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.1 13 .1 24 .1 24s0 11 1.4 16.3a8.5 8.5 0 0 0 6 6C12.7 47.7 34 47.7 34 47.7s21.3 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.9 35 67.9 24 67.9 24s0-11-1.4-16.3z" fill="#E33"/><path d="M27 34V14l18 10z" fill="#fff"/></svg></span>
+          </button>
+        </div>
+        <figcaption><b>The episode, in short.</b> A quick walk through episode 006, from the idea to the wand, the soil sensor and their boards. Pressing play loads the video from YouTube. <a href="https://www.youtube.com/shorts/kVOMN58skh8">Watch it on YouTube</a></figcaption>
+      </figure>
       <ol class="ps-trail">
         <li><figure><a class="frame" href="../2-concept/leo-gpt-image-2.6-sunburst-20261125-184057.jpg"><img src="../2-concept/leo-gpt-image-2.6-sunburst-20261125-184057.jpg" alt="Concept art: the Plantasia wand with callouts, a witch checking a plant, and the soil sensor" loading="lazy"></a><figcaption><b>Concept</b>The fifth pass: longer, tapered, chimes instead of a voice</figcaption></figure></li>
         <li><figure><a class="frame" href="../3-layout/BEST_tekGemini_Generated_Image_px5t1lpx5t1lpx5t.jpeg"><img src="../3-layout/BEST_tekGemini_Generated_Image_px5t1lpx5t1lpx5t.jpeg" alt="Control drawing: front, side, back, top and three-quarter views of the wand and the soil sensor" loading="lazy"></a><figcaption><b>Control drawing</b>Both devices, with the mic pinhole and back grille</figcaption></figure></li>
@@ -585,6 +606,18 @@
     ["Verdict", "Green, amber or red in the orb, and a chime to match."],
   ]).forEach((li) => li.classList.add("on"));
 })();
+
+// Episode Short: swap the local poster for YouTube's privacy-enhanced player only when pressed.
+// Shorts have no "Embed" menu item, but the ordinary /embed/<id> player plays them.
+document.querySelectorAll(".hl-video-play").forEach((b) => b.addEventListener("click", () => {
+  const f = document.createElement("iframe");
+  f.src = `https://www.youtube-nocookie.com/embed/${b.dataset.video}?autoplay=1&rel=0`;
+  f.title = "Product Speedrun episode 006: Magic Wand for Plant Health";
+  f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+  f.allowFullscreen = true;
+  b.replaceWith(f);
+  f.focus();
+}));
 </script>
 </body>
 </html>
