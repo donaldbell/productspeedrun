@@ -1,0 +1,9 @@
+leo-gpt-image-2.6-sunburst / openai/gpt-image-2.6-sunburst
+cost: 44 API credits
+revised from: 4-model/render-leo-gpt-image-2.6-sunburst-20261125-211143.jpg
+feedback: This looks great however I'd like to see the soil, moisture sensor, pushed down further into the soil so that you can no longer see the two prongs of the sensor above the dirt the prongs go into the dirt. I'd also like to see the globe at the top of the wand opaque instead of clear for better diffusion of the LED light.
+refs: 4-model/render-leo-gpt-image-2.6-sunburst-20261125-211143.jpg
+
+Edit this image. Change only this: This looks great however I'd like to see the soil, moisture sensor, pushed down further into the soil so that you can no longer see the two prongs of the sensor above the dirt the prongs go into the dirt. I'd also like to see the globe at the top of the wand opaque instead of clear for better diffusion of the LED light.
+
+Keep everything else exactly as it is: the composition and framing, the product's shape, proportions and features, the colours, materials, lighting, drawing style and any text. Don't add, remove or move anything else.

@@ -1,0 +1,4 @@
+(sym_lib_table
+	(version 7)
+	(lib (name "plantasia") (type "KiCad") (uri "${KIPRJMOD}/lib/plantasia.kicad_sym") (options "") (descr "Plantasia Soil Sensor parts"))
+)

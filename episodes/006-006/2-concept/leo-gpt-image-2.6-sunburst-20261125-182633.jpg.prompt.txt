@@ -1,0 +1,13 @@
+leo-gpt-image-2.6-sunburst / openai/gpt-image-2.6-sunburst
+cost: 44 API credits
+revised from: 2-concept/leo-gpt-image-2.6-sunburst-20261125-181834.jpg
+feedback: Replace the voice audio with chimes or sound effects that indicate whether the plant is healthy or unhealthy, and make sure no voices come out of the wand. Reshape the wand into a Harry Potter-style stick wand, not a scepter, wider at the base and tapering up toward the crystal ball. Make the crystal ball translucent with no miniature flowers inside so the LED shines through it, replace the standard LCD with a one- to two-line horizontal readout running across the wand in line with its length and taking up little space, and remove the vintage radio. Let's also make sure the display indicates actual data as well as the name of the plant. I imagine the system will support multiple plants and so a scan of each plant sensor should indicate both the name of the plant that you're scanning and it's current soil moisture levels I also would like to change the little tagline from a playful ritual style way to check in on your house. Plants to something more like just a playful way to check in on your house plans..
+refs: 2-concept/leo-gpt-image-2.6-sunburst-20261125-181834.jpg
+
+Edit this image. Change only this: Replace the voice audio with chimes or sound effects that indicate whether the plant is healthy or unhealthy, and make sure no voices come out of the wand.
+
+Reshape the wand into a Harry Potter-style stick wand, not a scepter, wider at the base and tapering up toward the crystal ball.
+
+Make the crystal ball translucent with no miniature flowers inside so the LED shines through it, replace the standard LCD with a one- to two-line horizontal readout running across the wand in line with its length and taking up little space, and remove the vintage radio. Let's also make sure the display indicates actual data as well as the name of the plant. I imagine the system will support multiple plants and so a scan of each plant sensor should indicate both the name of the plant that you're scanning and it's current soil moisture levels I also would like to change the little tagline from a playful ritual style way to check in on your house. Plants to something more like just a playful way to check in on your house plans..
+
+Keep everything else exactly as it is: the composition and framing, the product's shape, proportions and features, the colours, materials, lighting, drawing style and any text. Don't add, remove or move anything else.

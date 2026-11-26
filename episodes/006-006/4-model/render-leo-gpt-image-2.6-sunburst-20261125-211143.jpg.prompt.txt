@@ -1,0 +1,11 @@
+leo-gpt-image-2.6-sunburst / openai/gpt-image-2.6-sunburst
+cost: 46 API credits
+refs: 4-model/iso.png, 2-concept/leo-gpt-image-2.6-sunburst-20261125-184057.jpg
+
+Create a photorealistic studio product photograph of the complete Plantasia set: the 2 separate devices in the first image, shown together.
+
+The first image is a CAD model of both devices (the Wand, the Soil moisture sensor) and is the ground truth for their shapes: keep each device's exact proportions and every feature in the same place (buttons, windows, sensors, grilles, ports, feet). Don't add, remove or move anything, and don't merge the devices. The thin lines on the CAD model are only where its rounded edges meet flat faces, not seams: render the rounded corners as smooth, continuous curves, and the shell as one seamless moulded piece with no panel lines, part lines or grooves except where the CAD model has a real gap or recess.
+
+The second image is concept art: use it only for mood, colours and finish, and give all the devices the same materials so they read as one product family (fantasy prop, Disney gift-shop feel, Harry Potter-style magic wand Reads as a costume accessory, not a tech product or hardware-store tool Good production value Stylized wizard's wand silhouette Snow globe-style miniature crystal ball on top as the focal point, lit by the LED Small speaker grille on the outside Soil moisture sensor: plain, standard-looking, nothing fancy).
+
+Setting: where they're used (a handheld NFC-reading wand reads a houseplant's soil moisture and health from a soil moisture sensor with an embedded NFC tag, shows the readings on its screen, and provides an audio indication on whether the plant is healthy, unhealthy, or dead), arranged the way they'd sit in real use, at their real relative sizes. Three-quarter view, like a product shot in a tech review. Soft studio lighting with a gentle rim light, shallow depth of field. No text, no logos, no people.

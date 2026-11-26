@@ -1,0 +1,9 @@
+leo-gpt-image-2.6-sunburst / openai/gpt-image-2.6-sunburst
+cost: 44 API credits
+revised from: 2-concept/leo-gpt-image-2.6-sunburst-20261125-183852.jpg
+feedback: Please make sure the one depicted on the right side of the image is also the same design used in the wand by the user on the left side of the image right now the length don't match up and the base of the wand depicted in the scene on the left has an extra knob on the bottom of it or feature that is not part of the design that we like that's on the right hand side and again please have the text on the display turned around 180° so that's readable by right hand users
+refs: 2-concept/leo-gpt-image-2.6-sunburst-20261125-183852.jpg
+
+Edit this image. Change only this: Please make sure the one depicted on the right side of the image is also the same design used in the wand by the user on the left side of the image right now the length don't match up and the base of the wand depicted in the scene on the left has an extra knob on the bottom of it or feature that is not part of the design that we like that's on the right hand side and again please have the text on the display turned around 180° so that's readable by right hand users
+
+Keep everything else exactly as it is: the composition and framing, the product's shape, proportions and features, the colours, materials, lighting, drawing style and any text. Don't add, remove or move anything else.

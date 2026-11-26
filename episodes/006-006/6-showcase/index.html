@@ -1,0 +1,590 @@
+<!doctype html>
+<!--
+  Product Speedrun 006: Plantasia. Built from kit/showcase/template.html.
+  Paths: ../2-concept/ … ../5-electronics/ are this episode's folders; ../../../kit/ is the shared series look.
+  The free slot ("A round of the room") is a first-person room (demo-room.jpg, an AI painting) where the pointer is the wand
+  (demo-wand.webp, cut out from an AI render). Touching a plant's sensor walks through the wand-to-sensor NFC exchange in
+  ../SYSTEM.md: the tag's field-detect wake, the fresh reading, the 60-day log, the health rules and the overdue reminder.
+  Its logs are made up for the demo; the chimes are synthesized with Web Audio.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plantasia · Product Speedrun 006</title>
+<meta name="description" content="Plantasia is a design proposal for a magic wand that checks on your houseplants: touch its crystal orb to a small sensor in the pot to see the soil's moisture, hear a chime and leave a spoken note, fully offline. A Product Speedrun concept.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="../../../kit/showcase.css">
+<style>
+/* This episode's accent: antique brass, from the wand's gold vines and ferrule (and the room's vintage radio). */
+:root { --accent: #B07A2A; --accent-ink: #7A4E17; --accent-soft: #F5EBD7; }
+@media (prefers-color-scheme: dark) { :root { --accent-ink: #E8C07A; --accent-soft: #231A10; } }
+
+/* The free slot's own styles (this episode: a first-person round of a plant-filled room; the pointer is the wand) */
+.pl { --pl-ink: #F3E7CB; --pl-muted: #CDB894; --pl-line: rgba(232, 192, 122, .22); --pl-brass: #C8963E;
+  --pl-green: #7DFF6A; --pl-amber: #FFB84A; --pl-red: #FF5A4A; --pl-white: #FFF1B8; --orb: var(--pl-white); --txt: var(--pl-green);
+  position: relative; display: grid; gap: 16px; color: var(--pl-ink); border: 2px solid #5A3B1E;
+  box-shadow: inset 0 0 0 4px #24160C, inset 0 0 0 5px rgba(200, 150, 62, .45);
+  background:
+    radial-gradient(60% 40% at 50% 0%, rgba(255, 196, 110, .14), transparent 70%),
+    repeating-linear-gradient(96deg, rgba(255, 255, 255, .018) 0 3px, transparent 3px 11px),
+    linear-gradient(180deg, #3B2415 0%, #2A190E 55%, #1E120A 100%); }
+.pl button { font: inherit; color: inherit; cursor: pointer; }
+
+.pl-bar { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between; }
+.pl-hint { margin: 0; font-size: 15px; line-height: 1.4; color: var(--pl-muted); flex: 1 1 280px; }
+.pl-keys { display: flex; flex-wrap: wrap; gap: 8px; }
+.pl-keys button { padding: 8px 15px; border-radius: 999px; border: 1px solid #E8C07A; color: #2A1708; font-weight: 600; font-size: 14px;
+  background: linear-gradient(180deg, #F3D48C, #C8963E); box-shadow: 0 2px 0 #7E5719; }
+.pl-keys button:active { transform: translateY(1px); box-shadow: 0 1px 0 #7E5719; }
+.pl-keys button[aria-pressed="false"] { opacity: .7; }
+
+/* The room: a picture that zooms toward the sensor being touched; the wand rides above it */
+.pl-room { position: relative; aspect-ratio: 1344 / 768; overflow: hidden; border-radius: 12px; border: 1px solid var(--pl-line);
+  background: #2A190E; touch-action: manipulation; -webkit-user-select: none; user-select: none; }
+.pl-cam { position: absolute; inset: 0; transform-origin: var(--fx, 50%) var(--fy, 50%); transform: scale(var(--z, 1));
+  transition: transform .65s cubic-bezier(.3, .7, .2, 1), transform-origin .65s cubic-bezier(.3, .7, .2, 1); }
+.pl-cam > img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.pl-night { position: absolute; inset: 0; background: #101634; mix-blend-mode: multiply; opacity: 0; transition: opacity 1.4s; pointer-events: none; }
+.pl[data-night] .pl-night { opacity: .8; }
+
+.pl-spot { position: absolute; left: calc(var(--bl) * 1%); top: calc(var(--bt) * 1%); width: calc(var(--bw) * 1%); height: calc(var(--bh) * 1%);
+  padding: 0; border: 0; border-radius: 14px; background: none; }
+.pl-spot:focus-visible { outline: 2px dashed rgba(255, 227, 160, .85); outline-offset: -3px; }
+.pl-spot i, .pl-spot b { position: absolute; left: var(--rx); top: var(--ry); opacity: 0; transition: opacity .2s; pointer-events: none; }
+.pl-spot i { width: clamp(16px, 3.2vw, 36px); aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; border: 2px solid #FFE3A0;
+  box-shadow: 0 0 12px rgba(255, 210, 120, .8), inset 0 0 8px rgba(255, 210, 120, .5); }
+.pl-spot b { transform: translate(-50%, calc(-100% - clamp(10px, 2.2vw, 24px))); padding: 3px 10px; border-radius: 999px; white-space: nowrap;
+  background: rgba(20, 12, 6, .85); border: 1px solid rgba(232, 192, 122, .5); color: var(--pl-ink); font: 600 clamp(11px, 1.3vw, 13px)/1.35 var(--mono); }
+.pl-spot:hover i, .pl-spot:hover b, .pl-spot:focus-visible i, .pl-spot:focus-visible b { opacity: 1; }
+.pl[data-lock] .pl-spot i, .pl[data-lock] .pl-spot b, .pl[data-zoom] .pl-spot i, .pl[data-zoom] .pl-spot b { opacity: 0; }
+.pl-room[data-follow], .pl-room[data-follow] .pl-spot { cursor: none; }
+
+/* The wand (a cut-out picture). Its orb sits at (--x, --y) % of the room; --h is its height in % of the room's height. */
+.pl-wand { position: absolute; left: calc(var(--x) * 1%); top: calc(var(--y) * 1%); height: calc(var(--h) * 1%); aspect-ratio: 9 / 20;
+  transform-origin: 11.24% 5.06%; transform: translate(-11.24%, -5.06%) rotate(var(--r)); pointer-events: none;
+  filter: drop-shadow(0 12px 16px rgba(0, 0, 0, .35));
+  transition: left .55s cubic-bezier(.3, .7, .2, 1), top .55s cubic-bezier(.3, .7, .2, 1), height .55s cubic-bezier(.3, .7, .2, 1), transform .55s cubic-bezier(.3, .7, .2, 1); }
+.pl-wand.follow { transition: height .35s, transform .25s; }
+.pl-wand img { display: block; width: 100%; height: 100%; transition: filter 1.4s; }
+.pl[data-night] .pl-wand img { filter: brightness(.42) saturate(.7); }
+.pl-wand i { position: absolute; pointer-events: none; }
+.pl-glow, .pl-halo { left: 11.24%; top: 5.06%; aspect-ratio: 1; border-radius: 50%; transform: translate(-50%, -50%); mix-blend-mode: screen; transition: opacity .4s; }
+.pl-glow { width: 22.5%; background: radial-gradient(circle, #FFFFFF 0%, var(--orb) 38%, transparent 72%); opacity: .95; }
+.pl-halo { width: 95%; background: radial-gradient(circle, var(--orb) 0%, transparent 62%); opacity: .4; }
+.pl-slot { left: 43.4%; top: 40.02%; width: 25%; height: 1.7%; border-radius: 999px; transform: translate(-50%, -50%) rotate(68.7deg);
+  background: var(--txt); mix-blend-mode: screen; opacity: .6; filter: blur(.6px); transition: background .3s, opacity .3s; }
+.pl[data-orb="dim"] .pl-glow { opacity: .3; }
+.pl[data-orb="dim"] .pl-halo { opacity: .08; }
+.pl[data-orb="off"] .pl-glow, .pl[data-orb="off"] .pl-halo, .pl[data-orb="off"] .pl-slot { opacity: 0; }
+.pl-glow::after { content: ""; position: absolute; inset: -25%; border-radius: 50%; border: 2px solid var(--orb); opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .pl[data-scan] .pl-glow::after { animation: pl-ring 1s ease-out infinite; }
+  .pl[data-orb="breathe"] .pl-glow, .pl[data-orb="breathe"] .pl-halo { animation: pl-breathe 2s ease-in-out infinite; }
+  .pl-spot:hover i { animation: pl-pulse 1.4s ease-in-out infinite; }
+}
+@media (prefers-reduced-motion: reduce) { .pl-cam, .pl-wand { transition: none; } }
+@keyframes pl-ring { from { transform: scale(.7); opacity: .9; } to { transform: scale(1.7); opacity: 0; } }
+@keyframes pl-breathe { 0%, 100% { opacity: .06; } 50% { opacity: .9; } }
+@keyframes pl-pulse { 0%, 100% { transform: translate(-50%, -50%) scale(1); } 50% { transform: translate(-50%, -50%) scale(1.18); } }
+
+/* What the wand says, and what passed between the devices */
+.pl-body { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 18px; align-items: start; }
+.pl-read { display: grid; gap: 14px; }
+.pl-screen { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 10px 18px; border-radius: 26px; background: #0B0A08;
+  border: 3px solid #1B130D; box-shadow: 0 0 0 1px var(--pl-line), inset 0 0 14px rgba(0, 0, 0, .9); color: var(--txt);
+  font: 700 clamp(17px, 2.2vw, 22px)/1 var(--mono); text-shadow: 0 0 8px currentColor; transition: color .3s; overflow: hidden; white-space: nowrap; }
+.pl-screen svg { flex: none; width: 18px; height: 18px; fill: currentColor; }
+.pl-say b { display: block; font: 700 11px/1.2 var(--mono); letter-spacing: .12em; color: var(--pl-brass); text-transform: uppercase; }
+.pl-say p { margin: 4px 0 0; font-size: 15px; line-height: 1.45; }
+.pl-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; min-height: 14em; }
+.pl-steps li { display: grid; grid-template-columns: 76px 1fr; gap: 10px; padding: 7px 10px; border-radius: 8px; font-size: 14.5px; line-height: 1.4;
+  border: 1px solid transparent; opacity: .28; transition: opacity .3s, background .3s, border-color .3s; }
+.pl-steps li.on { opacity: 1; }
+.pl-steps li.now { background: rgba(232, 192, 122, .09); border-color: var(--pl-line); }
+.pl-steps li span { font: 700 11px/1.6 var(--mono); color: var(--pl-brass); letter-spacing: .04em; text-transform: uppercase; }
+.pl-log { margin: 0; }
+.pl-log svg { display: block; width: 100%; height: auto; border-radius: 10px; background: #120C07; border: 1px solid var(--pl-line); }
+.pl-log figcaption { margin-top: 6px; font-size: 13px; color: var(--pl-muted); }
+.pl-fine { margin: 10px 0 0; font-size: 13px; color: var(--pl-muted); }
+@media (max-width: 860px) { .pl-body { grid-template-columns: 1fr; } .pl-steps { min-height: 0; } }
+
+/* Two boards side by side in "What's inside" */
+.pl-boards .ps-viewer { min-height: 300px; }
+.pl-boards h3 { font-size: 18px; margin-bottom: 10px; }
+.pl-boards h3 small { font: 500 12px/1 var(--mono); color: var(--muted); margin-left: 6px; }
+.pl-strip { position: relative; container-type: inline-size; aspect-ratio: 6 / 1; overflow: hidden; border-radius: var(--r-md); border: 1px solid var(--line); background: #fff; margin: 12px 0 8px; }
+.pl-strip img { position: absolute; left: 50%; top: 50%; width: 145.4cqw; height: 100cqw; max-width: none; transform: translate(-50%, -50%) rotate(90deg); }
+.pl-cap { font-size: 14px; color: var(--muted); margin: 0; }
+.pl-bom + .pl-bom { margin-top: 12px; }
+</style>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js"></script>
+<script type="module" src="../../../kit/series-bar.js"></script>
+<script type="module" src="../../../kit/showcase.js"></script>
+</head>
+<body>
+<ps-series-bar></ps-series-bar>
+
+<header class="ps-hero" id="top">
+  <div class="wrap">
+    <div>
+      <ul class="ps-roll" aria-label="The roll">
+        <li><small>Connect</small><b>NFC</b></li>
+        <li><small>Sense</small><b>Soil moisture</b></li>
+        <li><small>Form factor</small><b>Snow globe</b></li>
+        <li><small>Vibe</small><b>Vintage radio</b></li>
+        <li><small>Twist</small><b>Works fully offline</b></li>
+      </ul>
+      <h1>Plantasia</h1>
+      <p class="ps-pitch">A design proposal for a magic wand that checks on your houseplants: touch its crystal orb to a little sensor in the pot to see how the soil is doing, hear a chime, and leave a spoken note.</p>
+      <p class="ps-lede">The idea: a plain two-prong sensor lives in each pot and quietly logs the soil's moisture every hour for weeks. When you touch the wand's orb to its leaf emblem, the wand reads that log over NFC, shows the plant's name and moisture on a slim screen, glows green, amber or red, and plays a short synth chime. Hold the button to leave a note, transcribed on the wand itself. Nothing ever goes online: plug the wand into a computer and it shows up as a drive full of plant records.</p>
+      <dl class="ps-facts">
+        <div><dt>400 mm</dt><dd>Orb to ferrule, just under 16 in</dd></div>
+        <div><dt>Orb to leaf</dt><dd>An NFC tap, no pairing</dd></div>
+        <div><dt>Fully offline</dt><dd>No app, no Wi-Fi, no account</dd></div>
+        <div><dt>~4 years</dt><dd>Sensor on one coin cell (estimate)</dd></div>
+      </dl>
+    </div>
+    <figure>
+      <img src="../4-model/render-hero-gpt-image-2.6-sunburst-plantasia-set.jpg" alt="A walnut-brown wand wound with gold vines, standing upright on its gold ferrule, with a glowing crystal orb on top, a slim green-lit screen and a round gold leaf button, beside a pothos in a carved cream pot where a small grey sensor with a gold leaf emblem stands in the soil on two prongs" width="1024" height="1024">
+      <figcaption>An AI render of the CAD model: a concept that hasn't been built. The wand is 400 mm long; the real sensor's head is only 22 mm wide.</figcaption>
+    </figure>
+  </div>
+</header>
+
+<nav class="ps-run" aria-label="How this episode ran">
+  <ol>
+    <li><a href="#top"><span class="n"><i>1</i>Roll &amp; brief</span><span class="thumb"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="3" width="34" height="34" rx="8" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="13" cy="13" r="3" fill="currentColor"/><circle cx="27" cy="27" r="3" fill="currentColor"/><circle cx="20" cy="20" r="3" fill="currentColor"/></svg></span></a></li>
+    <li><a href="#who"><span class="n"><i>2</i>Concept</span><span class="thumb"><img src="../2-concept/leo-gpt-image-2.6-sunburst-20261125-184057.jpg" alt=""></span></a></li>
+    <li><a href="#trail"><span class="n"><i>3</i>Drawing</span><span class="thumb"><img src="../3-layout/BEST_tekGemini_Generated_Image_px5t1lpx5t1lpx5t.jpeg" alt=""></span></a></li>
+    <li><a href="#model"><span class="n"><i>4</i>3D model</span><span class="thumb"><img src="../4-model/iso.png" alt=""></span></a></li>
+    <li><a href="#inside"><span class="n"><i>5</i>Electronics</span><span class="thumb"><img src="../5-electronics/soil-moisture-sensor/board-iso.png" alt=""></span></a></li>
+    <li><a href="#top"><span class="n"><i>6</i>Showcase</span><span class="thumb">This page</span></a></li>
+    <li><a href="#next"><span class="n"><i>7</i>Verdict</span><span class="thumb"><span class="verdict open" data-verdict>Still deciding</span></span></a></li>
+  </ol>
+</nav>
+
+<main>
+  <section class="ps-section" id="who">
+    <div class="wrap">
+      <div class="ps-head">
+        <h2>A check-in that feels like a spell</h2>
+        <p>The roll said snow globe. The hosts heard a wizard's wand with a tiny crystal ball on top, and someone who talks to their plants.</p>
+      </div>
+      <div class="ps-grid two">
+        <div class="ps-person">
+          <span class="role">The plant parent</span>
+          <h3>Twenty pots, and a finger in every one</h3>
+          <p>Their plants have names and personalities. Instead of poking the soil, they'd make a slow round of the flat with the wand, one touch per pot, and see "Pothos | 18%" before the leaves start to droop. If a plant goes unchecked for days, the orb would glow on the shelf as a gentle reminder, and a quick spoken note ("new leaf unfurling") would keep a journal without a notebook.</p>
+        </div>
+        <div class="ps-person">
+          <span class="role">Fantasy and cosplay fans</span>
+          <h3>Want the tech, not the look of it</h3>
+          <p>The wand is designed to feel like something from a theme-park gift shop: carved walnut, gold vines, a lit crystal. There's no app to open and no phone to pull out. As Jordan put it in the brainstorm, when you're in the mood to care for your plants, the last thing you want to do is reach for your phone.</p>
+        </div>
+      </div>
+      <figure class="ps-moment">
+        <img src="../2-concept/leo-gpt-image-2.6-sunburst-20261125-184057.jpg" alt="Concept art titled Plantasia: a woman in a purple witch's hat touches a glowing wand to a sensor in a plant pot; beside her, the wand's orb, screen, button and USB port are called out, with screen examples Monstera 42%, Pothos 18% and Fern 0%" width="1024" height="1024" loading="lazy">
+        <blockquote>“Monstera | 42%”<cite>Orb to leaf, a green glow and a rising three-note chime. The Monstera's fine; on to the next pot. Stage 2 concept art, the hosts' favourite.</cite></blockquote>
+      </figure>
+    </div>
+  </section>
+
+  <!-- The free slot: a first-person round of a room of plants; touching each sensor walks through the NFC exchange in SYSTEM.md. -->
+  <section class="ps-section tint" id="demo">
+    <div class="wrap">
+      <div class="ps-head">
+        <h2>A round of the room</h2>
+        <p>Move the wand around the room and click a plant to touch the orb to the sensor in its pot (on a phone, tap it). Then follow what passes between the two devices, slowed right down. Sound on: the chimes are little synth tones, not a voice.</p>
+      </div>
+      <div class="ps-free pl" id="pl" data-orb="dim">
+        <div class="pl-bar">
+          <p class="pl-hint" id="pl-hint">The orb has to touch the sensor's leaf: NFC only reaches a centimetre or two, so there's no pointing from across the room.</p>
+          <div class="pl-keys" role="group" aria-label="Wand actions">
+            <button type="button" id="pl-wait">Leave it for 5 days</button>
+            <button type="button" id="pl-sound" aria-pressed="true">Sound on</button>
+          </div>
+        </div>
+
+        <div class="pl-room" id="pl-room">
+          <div class="pl-cam" id="pl-cam">
+            <img src="demo-room.jpg" width="1344" height="768" alt="A warm mid-century living room in late-afternoon light, with a small sensor in the soil of each of five potted plants: a crispy brown fern by the bookshelf, a monstera on the sideboard beside a vintage radio, a drooping pothos and a calathea with yellowing edges on the coffee table, and a basil seedling on the windowsill.">
+            <div class="pl-night" aria-hidden="true"></div>
+            <div id="pl-spots" role="group" aria-label="Plants to check"></div>
+          </div>
+          <div class="pl-wand" id="pl-wand" aria-hidden="true" style="--x:79;--y:64;--h:72;--r:4deg"><img src="demo-wand.webp" width="450" height="1000" alt=""><i class="pl-slot"></i><i class="pl-halo"></i><i class="pl-glow"></i></div>
+        </div>
+
+        <div class="pl-body">
+          <div class="pl-read">
+            <div class="pl-screen" aria-live="polite"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 18V9M10 9C10 4 6 2 3 2c0 4 2 7 7 7zm0 0c0-4 3-6 7-6 0 4-3 6-7 6z"/></svg><span id="pl-screen">Plantasia</span></div>
+            <div class="pl-say"><b>The wand says</b><p id="pl-verdict">Pick a plant to check.</p></div>
+            <figure class="pl-log" id="pl-logfig" hidden>
+              <svg id="pl-log" viewBox="0 0 600 150" role="img" aria-label="The plant's moisture log"></svg>
+              <figcaption id="pl-logcap">The tag's log: one reading an hour for 60 days, newest on the right.</figcaption>
+            </figure>
+          </div>
+          <div>
+            <ol class="pl-steps" id="pl-steps"></ol>
+            <p class="pl-fine">The room is an AI painting and the logs are made up for the demo. The timings come from the design (<a href="https://github.com/donaldbell/productspeedrun/blob/main/episodes/006-006/SYSTEM.md" style="color:inherit">SYSTEM.md</a>), not from a built wand.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ps-section" id="model">
+    <div class="wrap">
+      <div class="ps-head">
+        <span class="ps-stage"><i>4</i>3D model in Solidcraft</span>
+        <h2>The wand and its sensor</h2>
+        <p>One first-pass CAD model holds both devices at the same scale, with the boards, battery, screen and speaker drawn inside from the real parts. Drag to spin it.</p>
+      </div>
+      <div class="ps-grid side">
+        <div>
+          <div class="ps-viewer">
+            <model-viewer id="enclosure" src="../4-model/model.glb" alt="3D model of the Plantasia wand and the soil sensor beside it" camera-controls auto-rotate shadow-intensity="0.6" interaction-prompt="none" camera-orbit="30deg 75deg auto"></model-viewer>
+          </div>
+          <div class="ps-views" role="group" aria-label="Views">
+            <button type="button" data-target="#enclosure" data-orbit="30deg 75deg auto" aria-pressed="true">Three-quarter</button>
+            <button type="button" data-target="#enclosure" data-orbit="0deg 85deg auto" aria-pressed="false">Front</button>
+            <button type="button" data-target="#enclosure" data-orbit="90deg 85deg auto" aria-pressed="false">Side</button>
+            <button type="button" data-target="#enclosure" data-orbit="180deg 85deg auto" aria-pressed="false">Back</button>
+          </div>
+        </div>
+        <ol class="ps-callouts">
+          <li><b>Crystal orb</b><span>A Ø33 mm solid acrylic ball in a gold cup. A 14 mm disc under it carries both the NFC coil and an RGB LED, so the glow and the read happen at the same spot.</span></li>
+          <li><b>Bar screen and mic</b><span>A 0.96" colour screen behind a black lens in a curved bezel, drawing green text on black like the concept. The mic's pinhole sits just above it.</span></li>
+          <li><b>Sprout button</b><span>A Ø15 mm gold button where the thumb falls: press to wake and scan, hold to record a note.</span></li>
+          <li><b>Walnut shaft, gold ferrule</b><span>A front and back clamshell with moulded vines. The back carries the speaker grille and, low on the ferrule, the one USB-C port, so the cable trails away from the hand.</span></li>
+          <li><b>Soil sensor</b><span>A pewter-grey head, 22 × 23.5 × 10.6 mm, on 42 mm prongs, about the size of a common Grove moisture probe. The leaf emblem marks where to tap; a coin door is on the back.</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="ps-section" id="inside">
+    <div class="wrap">
+      <div class="ps-head">
+        <span class="ps-stage"><i>5</i>Electronics in KiCad</span>
+        <h2>Two boards, one tap</h2>
+        <p>The wand does the thinking: a long, stepped carrier for a XIAO ESP32-S3 Plus runs most of its length. The sensor is a tiny custom board whose two tines are its prongs. They never pair and share no radio: the sensor's NFC tag is the link, powered by the wand's own field.</p>
+      </div>
+      <div class="ps-stats">
+        <div class="ps-stat"><b>0 / 0</b><span>Both boards: DRC violations and unrouted connections, and both fit their enclosures in the CAD check</span></div>
+        <div class="ps-stat"><b>297 mm</b><span>The wand board, end to end: one long, stepped two-layer strip</span></div>
+        <div class="ps-stat"><b>≈ 1 µA</b><span>The sensor's average draw: about 4 years on a CR1220 (estimate)</span></div>
+        <div class="ps-stat"><b>~6 weeks</b><span>The wand on a ~550 mAh LiPo at 10 check-ins a day (estimate)</span></div>
+      </div>
+      <div class="ps-grid two pl-boards">
+        <div>
+          <h3>Wand board<small>297 × 28 mm at the foot</small></h3>
+          <div class="ps-viewer">
+            <div class="load"><button class="ps-btn primary" type="button" data-load-model="../5-electronics/wand/board.glb" data-alt="3D model of the wand's long, stepped circuit board">Load the wand board (15 MB)</button></div>
+            <span class="note">Routed in KiCad with Freerouting</span>
+          </div>
+          <div class="pl-strip"><img src="../5-electronics/wand/board.png" alt="The wand's long, narrow board lying on its side: the XIAO at the left end, then the microSD socket, the NFC reader, the speaker amp, the button, the screen connector and the orb connector at the right end" loading="lazy"></div>
+          <p class="pl-cap">The whole board, foot on the left. About fifteen signals run nearly 300 mm from the XIAO in the ferrule to the screen and the orb, on two layers and as narrow as 10 mm.</p>
+        </div>
+        <div>
+          <h3>Sensor board<small>19 × 56 mm</small></h3>
+          <div class="ps-viewer">
+            <div class="load"><button class="ps-btn primary" type="button" data-load-model="../5-electronics/soil-moisture-sensor/board.glb" data-alt="3D model of the soil sensor's fork-shaped circuit board">Load the sensor board (3 MB)</button></div>
+            <span class="note">Routed in KiCad with Freerouting</span>
+          </div>
+        </div>
+      </div>
+      <div class="ps-parts">
+        <div class="ps-part"><span class="ref">Wand U1 · XIAO ESP32-S3 Plus</span><h3>The brain</h3><p>16 MB of flash and 8 MB of PSRAM: the setup an open-vocabulary speech-to-text model (Cactus Whistle) has been shown running on. Its USB-C charges the wand and doubles as the export port. Its radio stays off.</p></div>
+        <div class="ps-part"><span class="ref">Wand U2 · PN532 + coil in the orb</span><h3>The reader</h3><p>The NFC reader every maker library knows. Its coil sits on the disc under the orb, at the end of a five-wire harness up the shaft, so the orb is literally the part that reads.</p></div>
+        <div class="ps-part"><span class="ref">Wand J2 · microSD</span><h3>The journal</h3><p>Holds every reading, voice note and transcript. Plugged into a computer, the wand shows up as a USB drive called PLANTASIA: no app, no internet.</p></div>
+        <div class="ps-part"><span class="ref">Wand U3, U4 · PDM mic, PAM8302A</span><h3>Ears and chimes</h3><p>A digital mic behind the pinhole for notes, and a small amp driving a speaker behind the back grille for the chimes. Both are switched off in deep sleep.</p></div>
+        <div class="ps-part"><span class="ref">Sensor U1 · ATtiny1614</span><h3>A coin-cell brain</h3><p>No ESP32 runs happily on a coin cell, so the sensor gets a tiny microcontroller that sleeps at under 1 µA, wakes on its own timer every hour, measures and goes back to sleep.</p></div>
+        <div class="ps-part"><span class="ref">Sensor U2 · NTAG I2C plus 2k</span><h3>Tag and memory in one</h3><p>The NFC tag the wand reads, and the memory that holds 60 days of hourly readings. Its field-detect pin wakes the sensor when a wand arrives, for a fresh number.</p></div>
+        <div class="ps-part"><span class="ref">Sensor E1, E2 · the tines</span><h3>Prongs made of board</h3><p>Copper strips on the board's own two tines, under solder mask, form a capacitive soil probe, the classic design: nothing bare to corrode in wet soil.</p></div>
+        <div class="ps-part"><span class="ref">Sensor BT1 · CR1220</span><h3>Years, not weeks</h3><p>A 12 mm coin cell behind the coin door. At about 1 µA on average it should last around four years before anyone opens the door.</p></div>
+      </div>
+      <details class="ps-bom pl-bom">
+        <summary>Wand bill of materials (37 lines)</summary>
+        <div class="ps-table" data-bom="../5-electronics/wand/bom.csv">Loading the parts list…</div>
+      </details>
+      <details class="ps-bom pl-bom">
+        <summary>Sensor bill of materials (13 lines)</summary>
+        <div class="ps-table" data-bom="../5-electronics/soil-moisture-sensor/bom.csv">Loading the parts list…</div>
+      </details>
+      <ul class="ps-files" aria-label="Design files">
+        <li><a href="../5-electronics/wand/plantasia-wand.kicad_sch">Wand schematic (KiCad)</a></li>
+        <li><a href="../5-electronics/wand/plantasia-wand.kicad_pcb">Wand board (KiCad)</a></li>
+        <li><a href="../5-electronics/soil-moisture-sensor/plantasia-sensor.kicad_sch">Sensor schematic (KiCad)</a></li>
+        <li><a href="../5-electronics/soil-moisture-sensor/plantasia-sensor.kicad_pcb">Sensor board (KiCad)</a></li>
+        <li><a href="../5-electronics/wand/bom.csv">wand bom.csv</a></li>
+        <li><a href="../5-electronics/soil-moisture-sensor/bom.csv">sensor bom.csv</a></li>
+        <li><a href="../4-model/model.step">Enclosures (STEP)</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="ps-section" id="trail">
+    <div class="wrap">
+      <div class="ps-head">
+        <h2>How we got here</h2>
+        <p>In each episode of Product Speedrun, two hosts roll random ingredients and race the idea to a showcase concept. This roll was NFC, soil moisture, a snow globe, a vintage radio and "works fully offline". In the brainstorm the snow globe shrank into a crystal ball on a wizard's wand, the vintage radio loosened into warm walnut and brass, and a voice journal arrived because Jordan wanted to note things like "it has mites". The name nods to Mort Garson's 1976 album of synth music for plants.</p>
+      </div>
+      <ol class="ps-trail">
+        <li><figure><a class="frame" href="../2-concept/leo-gpt-image-2.6-sunburst-20261125-184057.jpg"><img src="../2-concept/leo-gpt-image-2.6-sunburst-20261125-184057.jpg" alt="Concept art: the Plantasia wand with callouts, a witch checking a plant, and the soil sensor" loading="lazy"></a><figcaption><b>Concept</b>The fifth pass: longer, tapered, chimes instead of a voice</figcaption></figure></li>
+        <li><figure><a class="frame" href="../3-layout/BEST_tekGemini_Generated_Image_px5t1lpx5t1lpx5t.jpeg"><img src="../3-layout/BEST_tekGemini_Generated_Image_px5t1lpx5t1lpx5t.jpeg" alt="Control drawing: front, side, back, top and three-quarter views of the wand and the soil sensor" loading="lazy"></a><figcaption><b>Control drawing</b>Both devices, with the mic pinhole and back grille</figcaption></figure></li>
+        <li><figure><a class="frame" href="../4-model/iso.png"><img src="../4-model/iso.png" alt="The CAD model: the walnut wand with gold vines, screen and button, and the small grey sensor beside it" loading="lazy"></a><figcaption><b>3D model</b>Both devices in Solidcraft</figcaption></figure></li>
+        <li><figure><a class="frame" href="../5-electronics/soil-moisture-sensor/board-iso.png"><img src="../5-electronics/soil-moisture-sensor/board-iso.png" alt="The sensor's fork-shaped circuit board: a small head with two chips and two long tines" loading="lazy"></a><figcaption><b>Electronics</b>The sensor board: its tines are the prongs</figcaption></figure></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="ps-section" id="next">
+    <div class="wrap">
+      <div class="ps-head">
+        <h2>What we still don't know</h2>
+        <p>This is a speedrun first pass. Here's what we'd answer before anyone orders a board or carves a wand.</p>
+      </div>
+      <ul class="ps-questions">
+        <li><span class="topic">Wand board</span><h3>What did two layers cost?</h3><p>To fit every signal down a board as narrow as 10 mm, four control lines were tied off. In this first pass the screen can't dim, the speaker amp idles at about 4 mA while the wand is awake, and the NFC reader is polled instead of raising an interrupt. A four-layer board, or the brain moved up the wand, would win them back.</p></li>
+        <li><span class="topic">NFC</span><h3>How close does the orb have to get?</h3><p>Both coils are small (about 14 mm), so the design aims for a 1 to 3 cm read. The matching parts are placeholders until someone tunes them on a real coil and harness.</p></li>
+        <li><span class="topic">Voice</span><h3>Is on-wand transcription good enough?</h3><p>Whistle on this chip ran at about 3× real time in the test we know of, so a 10 s note takes about 30 s. If it's too slow or too sloppy, the recordings stay on the card and the computer can transcribe them later.</p></li>
+        <li><span class="topic">Sensing</span><h3>What does "too dry" mean for each plant?</h3><p>The probe needs a dry-and-wet calibration, and every plant type needs its own healthy range. The wand would offer presets; whether they match real plants is untested.</p></li>
+        <li><span class="topic">Charging</span><h3>Five or six hours on the charger</h3><p>The XIAO charges at only 100 mA. A faster charger chip is an easy swap for the next revision.</p></li>
+        <li><span class="topic">Screen</span><h3>A big window for a small screen</h3><p>The concept's 48 mm screen window is wider than the 22 mm of lit glass behind it. A shorter window would be more honest, but would look less like the concept.</p></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="ps-foot">
+  <div class="wrap">
+    <span>Plantasia is an open design from Product Speedrun episode 006, by Donald Bell and Jordan Bunker. Build it, change it, even sell it: hardware under <a href="https://github.com/donaldbell/productspeedrun/blob/main/LICENSES/CERN-OHL-P-2.0.txt">CERN-OHL-P v2</a>, words and images under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. If you do, we'd love a credit and to hear about it.</span>
+    <span><a href="../../../">All episodes</a> · <a href="https://github.com/donaldbell/productspeedrun/tree/main/episodes/006-006">Files on GitHub</a></span>
+  </div>
+</footer>
+
+<script>
+// The free slot's behaviour (this episode only): a round of a plant-filled room, and the wand-to-sensor exchange from SYSTEM.md.
+(() => {
+  const root = document.getElementById("pl");
+  const $ = (id) => document.getElementById(id);
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const fine = matchMedia("(hover: hover) and (pointer: fine)");
+  const C = { green: "#7DFF6A", amber: "#FFB84A", red: "#FF5A4A", white: "#FFF1B8" };
+
+  // The plants in demo-room.jpg (1344 × 768). ex/ey: the sensor's leaf emblem; box: the clickable plant (left, top, width, height);
+  // all in % of the picture. z: the camera's zoom at the touch, more for plants further away, as if you'd walked up to them.
+  // Ranges are the wand's per-type presets; the logs are generated for the demo.
+  const PLANTS = [
+    { key: "fern", label: "Fern", name: "Fern", type: "fern", lo: 40, hi: 75, pct: 0, uid: "04 3F 9A 12 6C 80 04",
+      ex: 13.95, ey: 43.95, box: [2.98, 26.04, 20.83, 31.25], z: 1.9, gen: { every: 144, wet: 70, tau: 70, floor: -4, stopDays: 25 } },
+    { key: "monstera", label: "Monstera", name: "Monstera", type: "tropical plant", lo: 30, hi: 60, pct: 42, uid: "04 3F 9A 12 6C 80 01",
+      ex: 40.10, ey: 28.78, box: [26.04, 1.30, 26.79, 40.36], z: 2.2, gen: { every: 168, wet: 58, tau: 260, floor: 6 } },
+    { key: "pothos", label: "Pothos", name: "Pothos", type: "pothos", lo: 25, hi: 55, pct: 18, uid: "04 3F 9A 12 6C 80 02",
+      ex: 33.78, ey: 64.97, box: [21.58, 50.13, 22.32, 35.16], z: 1.5, gen: { every: 216, wet: 52, tau: 180, floor: 4 } },
+    { key: "calathea", label: "Calathea", name: "Calathea", type: "prayer plant", lo: 35, hi: 65, pct: 81, uid: "04 3F 9A 12 6C 80 03",
+      ex: 59.67, ey: 63.15, box: [46.13, 41.67, 26.41, 43.62], z: 1.7, gen: { every: 48, wet: 86, tau: 500, floor: 12 } },
+    { key: "new", label: "Basil", name: null, type: "kitchen herb", lo: 30, hi: 60, pct: 47, uid: "04 3F 9A 12 6C 80 05",
+      ex: 88.69, ey: 27.80, box: [83.33, 18.88, 8.56, 18.88], z: 2.2, gen: { since: 30 } },
+  ];
+
+  // --- a 60-day hourly log, newest last (1 byte per reading on the tag) ---
+  const seeded = (s) => { let h = 2166136261; for (const ch of s) h = Math.imul(h ^ ch.charCodeAt(0), 16777619); return () => ((h = Math.imul(h ^ (h >>> 15), 2246822507) ^ Math.imul(h ^ (h >>> 13), 3266489909)) >>> 0) / 4294967296; };
+  function makeLog(p) {
+    const g = p.gen, rnd = seeded(p.key), out = [];
+    if (g.since) { for (let i = 0; i < g.since; i++) out.push(Math.round(p.pct + (rnd() - .5) * 2)); return out; }
+    const since = g.stopDays ? g.stopDays * 24 : -g.tau * Math.log((p.pct - g.floor) / (g.wet - g.floor));
+    for (let ago = 1439; ago >= 0; ago--) {
+      let w = since; while (w < ago) w += g.every;           // the watering before this hour
+      const m = g.floor + (g.wet - g.floor) * Math.exp(-(w - ago) / g.tau) + .8 * Math.sin(ago / 24 * 2 * Math.PI) + (rnd() - .5) * 1.4;
+      out.push(Math.max(0, Math.min(100, Math.round(m))));
+    }
+    out[out.length - 1] = p.pct;
+    return out;
+  }
+
+  function health(p) {
+    if (!p.name) return { state: "new", color: C.white, text: "A tag this wand hasn't met. The wand would offer to name the plant: you'd hold its button and say the name." };
+    if (p.pct <= 1) return { state: "gone", color: C.red, text: `No longer alive: at the floor for over two weeks with no watering bump. Orb deep red, a falling chime.` };
+    if (p.pct < p.lo) return { state: "hmm", color: C.amber, text: `Needs attention: ${p.pct} % is too dry for a ${p.type} (${p.lo}–${p.hi} %). Orb amber, a two-note “hmm”.` };
+    if (p.pct > p.hi) return { state: "hmm", color: C.amber, text: `Needs attention: ${p.pct} % is too wet for a ${p.type} (${p.lo}–${p.hi} %). Orb amber, a two-note “hmm”.` };
+    return { state: "ok", color: C.green, text: `Healthy: ${p.pct} % is in range for a ${p.type} (${p.lo}–${p.hi} %). Orb green, a rising three-note chime.` };
+  }
+
+  // --- sound: small synth chimes, made only after a click ---
+  let ac = null, soundOn = true;
+  function tone(freq, at, len, vol = .16, bright = 2600) {
+    const t = ac.currentTime + at, o = ac.createOscillator(), s = ac.createOscillator(), f = ac.createBiquadFilter(), g = ac.createGain();
+    o.type = "sawtooth"; o.frequency.value = freq; s.type = "sine"; s.frequency.value = freq / 2;
+    f.type = "lowpass"; f.Q.value = 6; f.frequency.setValueAtTime(bright, t); f.frequency.exponentialRampToValueAtTime(380, t + len);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .015); g.gain.exponentialRampToValueAtTime(0.0001, t + len);
+    o.connect(f); s.connect(f); f.connect(g); g.connect(ac.destination);
+    o.start(t); s.start(t); o.stop(t + len + .05); s.stop(t + len + .05);
+  }
+  const CHIMES = {
+    ok: () => { tone(523.25, 0, .55); tone(659.25, .14, .55); tone(783.99, .28, .9); },
+    hmm: () => { tone(440, 0, .45, .13, 1400); tone(349.23, .26, .7, .13, 1200); },
+    gone: () => { tone(392, 0, .7, .13, 1100); tone(329.63, .32, .7, .12, 900); tone(261.63, .64, 1.4, .12, 700); },
+    new: () => { tone(659.25, 0, .4, .12); tone(987.77, .18, .7, .12); },
+  };
+  function chime(k) {
+    if (!soundOn) return;
+    try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === "suspended") ac.resume(); CHIMES[k](); } catch (e) { /* no audio */ }
+  }
+
+  // --- the readout ---
+  const screen = $("pl-screen"), verdict = $("pl-verdict"), steps = $("pl-steps");
+  function setScreen(text, color) { screen.textContent = text; root.style.setProperty("--txt", color); }
+  function setOrb(color, mode) { root.style.setProperty("--orb", color); root.dataset.orb = mode || "on"; }
+  function drawLog(p, log) {
+    const W = 600, H = 150, x = (i) => 8 + (W - 16) * (1440 - log.length + i) / 1439, y = (v) => H - 14 - v * (H - 28) / 100;
+    const pts = log.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(" ");
+    const col = health(p).color;
+    $("pl-log").innerHTML =
+      `<rect x="8" y="${y(p.hi)}" width="${W - 16}" height="${y(p.lo) - y(p.hi)}" fill="#C8963E" opacity=".14"/>` +
+      `<text x="12" y="${y(p.hi) - 4}" fill="#CDB894" font-size="11" font-family="JetBrains Mono, monospace">${p.lo}–${p.hi} %</text>` +
+      `<text x="8" y="${H - 2}" fill="#CDB894" font-size="11" font-family="JetBrains Mono, monospace">60 days ago</text>` +
+      `<text x="${W - 8}" y="${H - 2}" fill="#CDB894" font-size="11" font-family="JetBrains Mono, monospace" text-anchor="end">now</text>` +
+      `<polyline points="${pts}" fill="none" stroke="${col}" stroke-width="1.6" stroke-linejoin="round" opacity=".9"/>` +
+      `<circle cx="${x(log.length - 1)}" cy="${y(log[log.length - 1])}" r="4" fill="${col}"/>`;
+    $("pl-log").setAttribute("aria-label", `${p.name || "The new plant"}'s moisture log, ending at ${p.pct} %`);
+    $("pl-logcap").textContent = log.length < 1440
+      ? `A brand-new sensor: ${log.length} hourly readings so far. The tag holds up to 60 days.`
+      : `${p.name}: 60 days on the tag, one reading an hour, newest on the right.`;
+    $("pl-logfig").hidden = false;
+  }
+  function showSteps(list) {
+    steps.replaceChildren(...list.map(([k, t]) => { const li = document.createElement("li"); const s = document.createElement("span"); s.textContent = k; li.append(s, document.createTextNode(t)); return li; }));
+    return [...steps.children];
+  }
+
+  // --- the wand and the camera ---
+  // The wand is drawn over the room, not inside its zoom: each plant's emblem is the zoom's fixed point, so it stays put on screen,
+  // and the wand is scaled by the zoom itself at the touch.
+  const room = $("pl-room"), cam = $("pl-cam"), wand = $("pl-wand");
+  const HAND = 72, REST = { x: 79, y: 64, h: HAND, r: 4 }, TABLE = { x: 37, y: 87, h: 40, r: -68.7 };
+  function pose(p, follow = false) {
+    wand.classList.toggle("follow", follow);
+    wand.style.setProperty("--x", p.x.toFixed(2)); wand.style.setProperty("--y", p.y.toFixed(2));
+    wand.style.setProperty("--h", p.h.toFixed(2)); wand.style.setProperty("--r", `${p.r.toFixed(2)}deg`);
+  }
+  // At the touch the orb's tip is on the leaf, so its centre sits a little down the shaft. The hand stays below the frame.
+  const TOUCH = 96;
+  function touchPose(p) { return { x: p.ex + .0078 * TOUCH, y: p.ey + .0353 * TOUCH, h: TOUCH, r: 0 }; }
+  function zoom(p) {
+    if (p) { cam.style.setProperty("--fx", `${p.ex}%`); cam.style.setProperty("--fy", `${p.ey}%`); cam.style.setProperty("--z", p.z); root.dataset.zoom = ""; }
+    else { cam.style.setProperty("--z", 1); delete root.dataset.zoom; }
+  }
+
+  // --- sequences (a newer click cancels an older one) ---
+  let run = 0, held = null, resting = false;
+  const wait = (ms) => new Promise((r) => setTimeout(r, reduce ? 0 : ms));
+  const lock = (on) => { if (on) root.dataset.lock = ""; else delete root.dataset.lock; };
+  async function walk(items, token, gap) {
+    for (const li of items) { if (token !== run) return false; items.forEach((o) => o.classList.remove("now")); li.classList.add("on", "now"); await wait(gap); }
+    return token === run;
+  }
+  function wake() { if (resting) { resting = false; delete root.dataset.night; setScreen("Plantasia", C.white); setOrb(C.white, "dim"); } }
+  function letGo() { held = null; zoom(null); wake(); }
+
+  async function scan(p) {
+    const token = ++run; held = null; wake(); lock(true); delete room.dataset.follow; delete root.dataset.scan;
+    zoom(p); pose(touchPose(p));
+    const log = p.log || (p.log = makeLog(p)), h = health(p);
+    const fresh = log.length < 1440 ? `${log.length} hourly readings so far` : "1,440 hourly readings";
+    const items = showSteps([
+      ["0 ms", "Orb meets leaf. The wand's reader switches on its 13.56 MHz field, and that field alone powers the sensor's NFC tag."],
+      ["Wake", "The tag's field-detect pin wakes the sensor's microcontroller from a sleep that costs under 1 µA."],
+      ["Read", `Meanwhile the wand reads the tag: its unique ID (${p.uid}), the battery level and the log, ${fresh}.`],
+      ["~50 ms", "The sensor drives its prongs, measures the soil and writes a fresh reading into the tag."],
+      ["~100 ms", `The wand reads that slot again: ${p.pct} %. So the screen shows a live number, not one from an hour ago.`],
+      ["Verdict", h.text],
+    ]);
+    setScreen("· · ·", C.white); setOrb(C.white, "dim"); verdict.textContent = `Touching the orb to the ${p.label.toLowerCase()}'s sensor…`;
+    await wait(550); if (token !== run) return;
+    root.dataset.scan = "";
+    const ok = await walk(items, token, 260);
+    delete root.dataset.scan;
+    if (!ok) return;
+    setScreen(p.name ? `${p.name} | ${p.pct}%` : "New plant ?", h.color);
+    setOrb(h.color, h.state === "new" ? "breathe" : "on");
+    drawLog(p, log);
+    verdict.textContent = h.text;
+    chime(h.state);
+    held = p; lock(false);
+  }
+
+  async function overdue() {
+    const token = ++run, p = PLANTS.find((q) => q.key === "pothos");
+    held = null; zoom(null); lock(true); delete room.dataset.follow; delete root.dataset.scan;
+    resting = true; root.dataset.night = ""; pose(TABLE);
+    setScreen("", C.amber); setOrb(C.amber, "off"); verdict.textContent = "Five days later, the wand is lying on the coffee table…";
+    const items = showSteps([
+      ["Every 30 min", "The wand wakes briefly from deep sleep (about 20 µA on average) and checks its list of plants."],
+      ["Due", `${p.name} was last checked 5 days ago, longer than its 4-day interval.`],
+      ["Glow", "The orb breathes softly for 2 seconds, then the wand sleeps again. You'd notice it in passing."],
+      ["Press", `A press of the button shows which plant is waiting: “${p.name} · 5 days”.`],
+    ]);
+    await wait(1200); if (token !== run) return;
+    setOrb(C.amber, "breathe");
+    if (!(await walk(items, token, 900))) return;
+    setScreen(`${p.name} · 5 days`, C.amber);
+    verdict.textContent = `${p.name} is waiting for a check-in. ${fine.matches ? "Move the wand to pick it up again." : "Tap a plant to pick the wand up again."}`;
+    chime("hmm");
+    lock(false);
+  }
+
+  // --- wire it up ---
+  const spots = $("pl-spots");
+  PLANTS.forEach((p) => {
+    const [l, t, w, h] = p.box, b = document.createElement("button");
+    b.type = "button"; b.className = "pl-spot"; b.dataset.key = p.key;
+    b.style.cssText = `--bl:${l};--bt:${t};--bw:${w};--bh:${h};--rx:${((p.ex - l) / w * 100).toFixed(2)}%;--ry:${((p.ey - t) / h * 100).toFixed(2)}%`;
+    b.setAttribute("aria-label", p.name ? `Check the ${p.label.toLowerCase()}` : "Check the basil (a new sensor)");
+    const ring = document.createElement("i"), tag = document.createElement("b");
+    tag.textContent = p.name ? p.label : "Basil · new sensor";
+    b.append(ring, tag);
+    b.addEventListener("click", () => scan(p));
+    spots.append(b);
+  });
+
+  const at = (e) => { const r = room.getBoundingClientRect(); return { x: (e.clientX - r.left) / r.width * 100, y: (e.clientY - r.top) / r.height * 100 }; };
+  room.addEventListener("pointermove", (e) => {
+    if (e.pointerType === "touch" || root.hasAttribute("data-lock")) return;
+    const q = at(e);
+    if (held) { if (Math.hypot(q.x - held.ex, q.y - held.ey) < 7) return; letGo(); }
+    wake();
+    room.dataset.follow = "";
+    pose({ x: q.x, y: q.y, h: Math.max(HAND, (106 - q.y) / .93), r: (q.x - 50) * .1 }, true);   // longer when held high, so it never floats
+  });
+  room.addEventListener("pointerleave", () => {
+    delete room.dataset.follow;
+    if (!root.hasAttribute("data-lock") && !held && !resting) pose(REST);
+  });
+  room.addEventListener("click", (e) => {               // a tap on the room itself (not a plant) lowers the wand
+    if (e.target.closest(".pl-spot") || root.hasAttribute("data-lock")) return;
+    letGo(); if (!fine.matches) pose(REST);
+  });
+  $("pl-wait").addEventListener("click", overdue);
+  $("pl-sound").addEventListener("click", (e) => { soundOn = !soundOn; e.currentTarget.setAttribute("aria-pressed", String(soundOn)); e.currentTarget.textContent = soundOn ? "Sound on" : "Sound off"; });
+
+  const syncHint = () => { $("pl-hint").textContent = fine.matches
+    ? "Your pointer is the wand. The orb has to touch the sensor's leaf: NFC only reaches a centimetre or two, so there's no pointing from across the room."
+    : "Tap a plant to bring the wand to it. The orb has to touch the sensor's leaf: NFC only reaches a centimetre or two."; };
+  syncHint(); fine.addEventListener("change", syncHint);
+
+  pose(REST);
+  showSteps([
+    ["0 ms", "Orb meets leaf: the wand's NFC field powers the tag in the sensor."],
+    ["Wake", "The tag wakes the sensor's tiny microcontroller."],
+    ["Read", "The wand reads the plant's ID and up to 60 days of hourly readings."],
+    ["~50 ms", "The sensor measures the soil and writes a fresh reading."],
+    ["~100 ms", "The wand reads it: a live number on the screen."],
+    ["Verdict", "Green, amber or red in the orb, and a chime to match."],
+  ]).forEach((li) => li.classList.add("on"));
+})();
+</script>
+</body>
+</html>

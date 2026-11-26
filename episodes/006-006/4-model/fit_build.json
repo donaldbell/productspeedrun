@@ -1,0 +1,4561 @@
+{
+ "commands": [
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": {
+     "origin": [
+      0,
+      0,
+      0
+     ],
+     "x_dir": [
+      1,
+      0,
+      0
+     ],
+     "y_dir": [
+      0,
+      0,
+      1
+     ]
+    },
+    "name": "shaft profile"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      0,
+      28
+     ],
+     [
+      13.92,
+      28
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.spline.fit_point",
+   "params": {
+    "points": [
+     [
+      13.92,
+      28
+     ],
+     [
+      13.86,
+      40
+     ],
+     [
+      13.6,
+      80
+     ],
+     [
+      13.32,
+      120
+     ],
+     [
+      12.8,
+      160
+     ],
+     [
+      12.0,
+      200
+     ],
+     [
+      11.32,
+      230
+     ],
+     [
+      10.72,
+      250
+     ],
+     [
+      10.0,
+      270
+     ],
+     [
+      9.2,
+      290
+     ],
+     [
+      8.3,
+      310
+     ],
+     [
+      7.1,
+      330
+     ],
+     [
+      5.9,
+      350
+     ],
+     [
+      5.2,
+      362
+     ],
+     [
+      5.0,
+      366
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      5.0,
+      366
+     ],
+     [
+      0,
+      366
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      0,
+      366
+     ],
+     [
+      0,
+      28
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.revolve",
+   "params": {
+    "sketch": "shaft profile",
+    "axis": "Z",
+    "name": "shaft profile rev",
+    "body_name": "Shaft",
+    "operation": "new"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": {
+     "origin": [
+      0,
+      0,
+      0
+     ],
+     "x_dir": [
+      1,
+      0,
+      0
+     ],
+     "y_dir": [
+      0,
+      0,
+      1
+     ]
+    },
+    "name": "ferrule profile"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      0,
+      28.0
+     ],
+     [
+      15.2,
+      28.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.spline.fit_point",
+   "params": {
+    "points": [
+     [
+      15.2,
+      28.0
+     ],
+     [
+      16.4,
+      27.0
+     ],
+     [
+      17.3,
+      25.6
+     ],
+     [
+      17.6,
+      24.4
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      17.6,
+      24.4
+     ],
+     [
+      17.6,
+      5.5
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.spline.fit_point",
+   "params": {
+    "points": [
+     [
+      17.6,
+      5.5
+     ],
+     [
+      17.42,
+      3.7
+     ],
+     [
+      16.7,
+      2.1
+     ],
+     [
+      14.9,
+      0.85
+     ],
+     [
+      11.0,
+      0.2
+     ],
+     [
+      6.0,
+      0.03
+     ],
+     [
+      0,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      0,
+      0.0
+     ],
+     [
+      0,
+      28.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.revolve",
+   "params": {
+    "sketch": "ferrule profile",
+    "axis": "Z",
+    "name": "ferrule profile rev",
+    "body_name": "Ferrule",
+    "operation": "new"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": {
+     "origin": [
+      0,
+      0,
+      0
+     ],
+     "x_dir": [
+      1,
+      0,
+      0
+     ],
+     "y_dir": [
+      0,
+      0,
+      1
+     ]
+    },
+    "name": "bead profile"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     14.6,
+     30.2
+    ],
+    "radius": 1.6
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.revolve",
+   "params": {
+    "sketch": "bead profile",
+    "axis": "Z",
+    "name": "bead rev",
+    "body_name": "Bead Ring",
+    "operation": "new"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": {
+     "origin": [
+      0,
+      0,
+      0
+     ],
+     "x_dir": [
+      1,
+      0,
+      0
+     ],
+     "y_dir": [
+      0,
+      0,
+      1
+     ]
+    },
+    "name": "collar profile"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      0,
+      357.2
+     ],
+     [
+      5.6,
+      357.2
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.spline.fit_point",
+   "params": {
+    "points": [
+     [
+      5.6,
+      357.2
+     ],
+     [
+      6.4,
+      358.4
+     ],
+     [
+      5.6,
+      359.6
+     ],
+     [
+      5.35,
+      360.8
+     ],
+     [
+      5.9,
+      364.0
+     ],
+     [
+      6.9,
+      367.0
+     ],
+     [
+      7.9,
+      369.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      7.9,
+      369.0
+     ],
+     [
+      0,
+      369.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      0,
+      369.0
+     ],
+     [
+      0,
+      357.2
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.revolve",
+   "params": {
+    "sketch": "collar profile",
+    "axis": "Z",
+    "name": "collar profile rev",
+    "body_name": "Collar",
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.sphere",
+   "params": {
+    "radius": 16.5,
+    "center": [
+     0,
+     0,
+     383.5
+    ],
+    "name": "orb",
+    "body_name": "Orb",
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.sphere",
+   "params": {
+    "radius": 3.0,
+    "center": [
+     0,
+     0,
+     375.5
+    ],
+    "name": "orb glow",
+    "body_name": "Orb Glow",
+    "operation": "new"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": {
+     "origin": [
+      0,
+      0,
+      0
+     ],
+     "x_dir": [
+      1,
+      0,
+      0
+     ],
+     "y_dir": [
+      0,
+      0,
+      1
+     ]
+    },
+    "name": "frame outline"
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     0,
+     228.8
+    ],
+    "p1": [
+     0,
+     263.2
+    ],
+    "width": 13.6
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "frame outline",
+    "distance": 30,
+    "name": "frame ext",
+    "body_name": "Screen Frame",
+    "operation": "new"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": {
+     "origin": [
+      0,
+      0,
+      0
+     ],
+     "x_dir": [
+      1,
+      0,
+      0
+     ],
+     "y_dir": [
+      0,
+      0,
+      1
+     ]
+    },
+    "name": "frame skin profile"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      0,
+      200.0
+     ],
+     [
+      12.7,
+      200
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.spline.fit_point",
+   "params": {
+    "points": [
+     [
+      12.7,
+      200
+     ],
+     [
+      12.5187,
+      208
+     ],
+     [
+      12.3373,
+      216
+     ],
+     [
+      12.156,
+      224
+     ],
+     [
+      11.96,
+      232
+     ],
+     [
+      11.72,
+      240
+     ],
+     [
+      11.48,
+      248
+     ],
+     [
+      11.204,
+      256
+     ],
+     [
+      10.916,
+      264
+     ],
+     [
+      10.62,
+      272
+     ],
+     [
+      10.3,
+      280
+     ],
+     [
+      9.98,
+      288
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      9.98,
+      288
+     ],
+     [
+      0,
+      288
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      0,
+      288
+     ],
+     [
+      0,
+      200.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.revolve",
+   "params": {
+    "sketch": "frame skin profile",
+    "axis": "Z",
+    "name": "frame skin profile rev",
+    "body_name": "frame skin",
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "target": "Screen Frame",
+    "tools": [
+     "frame skin"
+    ],
+    "operation": "intersect",
+    "name": "frame to skin"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": {
+     "origin": [
+      0,
+      -8.3917,
+      0
+     ],
+     "x_dir": [
+      1,
+      0,
+      0
+     ],
+     "y_dir": [
+      0,
+      0,
+      1
+     ]
+    },
+    "name": "lens outline"
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     0,
+     228.8
+    ],
+    "p1": [
+     0,
+     263.2
+    ],
+    "width": 10.4
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "lens outline",
+    "distance": 8,
+    "operation": "cut",
+    "targets": [
+     "Screen Frame",
+     "Shaft"
+    ],
+    "name": "lens pocket"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": {
+     "origin": [
+      0,
+      -8.4517,
+      0
+     ],
+     "x_dir": [
+      1,
+      0,
+      0
+     ],
+     "y_dir": [
+      0,
+      0,
+      1
+     ]
+    },
+    "name": "lens face"
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     0,
+     228.8
+    ],
+    "p1": [
+     0,
+     263.2
+    ],
+    "width": 10.4
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "lens face",
+    "distance": 2.9017,
+    "direction": "negative",
+    "name": "lens ext",
+    "body_name": "Cover Lens",
+    "operation": "new"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": {
+     "origin": [
+      0,
+      -5.0,
+      0
+     ],
+     "x_dir": [
+      1,
+      0,
+      0
+     ],
+     "y_dir": [
+      0,
+      0,
+      1
+     ]
+    },
+    "name": "lens relief"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     -6.0,
+     221.0
+    ],
+    "p1": [
+     6.0,
+     231.5
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "lens relief",
+    "distance": 2.0,
+    "operation": "cut",
+    "targets": [
+     "Cover Lens"
+    ],
+    "name": "lens relief cut"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": {
+     "origin": [
+      0,
+      -8.4717,
+      0
+     ],
+     "x_dir": [
+      1,
+      0,
+      0
+     ],
+     "y_dir": [
+      0,
+      0,
+      1
+     ]
+    },
+    "name": "active area"
+   }
+  },
+  {
+   "command": "sketch.rectangle.rounded",
+   "params": {
+    "p0": [
+     -5.05,
+     235.15
+    ],
+    "p1": [
+     5.05,
+     256.85
+    ],
+    "radius": 1.0
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "active area",
+    "distance": 0.04,
+    "name": "active ext",
+    "body_name": "Screen",
+    "operation": "new"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": {
+     "origin": [
+      0,
+      -6,
+      0
+     ],
+     "x_dir": [
+      1,
+      0,
+      0
+     ],
+     "y_dir": [
+      0,
+      0,
+      1
+     ]
+    },
+    "name": "button outline"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     0,
+     165.0
+    ],
+    "radius": 7.5
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "button outline",
+    "distance": 12,
+    "name": "button ext",
+    "body_name": "Button",
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.sphere",
+   "params": {
+    "radius": 10.7435,
+    "center": [
+     0,
+     -3.3565,
+     165.0
+    ],
+    "name": "button dome",
+    "body_name": "button dome",
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "target": "Button",
+    "tools": [
+     "button dome"
+    ],
+    "operation": "intersect",
+    "name": "button domed"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": {
+     "origin": [
+      0,
+      -4,
+      0
+     ],
+     "x_dir": [
+      1,
+      0,
+      0
+     ],
+     "y_dir": [
+      0,
+      0,
+      1
+     ]
+    },
+    "name": "button rim"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     0,
+     165.0
+    ],
+    "radius": 8.9
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     0,
+     165.0
+    ],
+    "radius": 7.7
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "button rim",
+    "distance": 14,
+    "name": "button rim ext",
+    "body_name": "Button Rim",
+    "operation": "new"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": {
+     "origin": [
+      0,
+      0,
+      0
+     ],
+     "x_dir": [
+      1,
+      0,
+      0
+     ],
+     "y_dir": [
+      0,
+      0,
+      1
+     ]
+    },
+    "name": "rim skin profile"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      0,
+      151.0
+     ],
+     [
+      13.817,
+      151
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.spline.fit_point",
+   "params": {
+    "points": [
+     [
+      13.817,
+      151
+     ],
+     [
+      13.726,
+      158
+     ],
+     [
+      13.6,
+      165
+     ],
+     [
+      13.46,
+      172
+     ],
+     [
+      13.32,
+      179
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      13.32,
+      179
+     ],
+     [
+      0,
+      179
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      0,
+      179
+     ],
+     [
+      0,
+      151.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.revolve",
+   "params": {
+    "sketch": "rim skin profile",
+    "axis": "Z",
+    "name": "rim skin profile rev",
+    "body_name": "rim skin",
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "target": "Button Rim",
+    "tools": [
+     "rim skin"
+    ],
+    "operation": "intersect",
+    "name": "rim to skin"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": {
+     "origin": [
+      0,
+      -8.51,
+      0
+     ],
+     "x_dir": [
+      1,
+      0,
+      0
+     ],
+     "y_dir": [
+      0,
+      0,
+      1
+     ]
+    },
+    "name": "mic ring"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     0,
+     292.0
+    ],
+    "radius": 1.7
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     0,
+     292.0
+    ],
+    "radius": 0.75
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "mic ring",
+    "distance": 0.95,
+    "name": "mic ring ext",
+    "body_name": "Mic Ring",
+    "operation": "new"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": {
+     "origin": [
+      0,
+      10.94,
+      0
+     ],
+     "x_dir": [
+      -1,
+      0,
+      0
+     ],
+     "y_dir": [
+      0,
+      0,
+      1
+     ]
+    },
+    "name": "grille slots"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     2.8,
+     168.4
+    ],
+    "p1": [
+     3.8,
+     170.8
+    ]
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     2.8,
+     171.8
+    ],
+    "p1": [
+     3.8,
+     174.2
+    ]
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     2.8,
+     175.2
+    ],
+    "p1": [
+     3.8,
+     177.6
+    ]
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     0.6,
+     165.0
+    ],
+    "p1": [
+     1.6,
+     167.4
+    ]
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     0.6,
+     168.4
+    ],
+    "p1": [
+     1.6,
+     170.8
+    ]
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     0.6,
+     171.8
+    ],
+    "p1": [
+     1.6,
+     174.2
+    ]
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     0.6,
+     175.2
+    ],
+    "p1": [
+     1.6,
+     177.6
+    ]
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     0.6,
+     178.6
+    ],
+    "p1": [
+     1.6,
+     181.0
+    ]
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     -1.6,
+     165.0
+    ],
+    "p1": [
+     -0.6,
+     167.4
+    ]
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     -1.6,
+     168.4
+    ],
+    "p1": [
+     -0.6,
+     170.8
+    ]
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     -1.6,
+     171.8
+    ],
+    "p1": [
+     -0.6,
+     174.2
+    ]
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     -1.6,
+     175.2
+    ],
+    "p1": [
+     -0.6,
+     177.6
+    ]
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     -1.6,
+     178.6
+    ],
+    "p1": [
+     -0.6,
+     181.0
+    ]
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     -3.8,
+     168.4
+    ],
+    "p1": [
+     -2.8,
+     170.8
+    ]
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     -3.8,
+     171.8
+    ],
+    "p1": [
+     -2.8,
+     174.2
+    ]
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     -3.8,
+     175.2
+    ],
+    "p1": [
+     -2.8,
+     177.6
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "grille slots",
+    "distance": 4,
+    "operation": "cut",
+    "targets": [
+     "Shaft"
+    ],
+    "name": "grille cut"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": {
+     "origin": [
+      0,
+      15.0,
+      0
+     ],
+     "x_dir": [
+      -1,
+      0,
+      0
+     ],
+     "y_dir": [
+      0,
+      0,
+      1
+     ]
+    },
+    "name": "usb opening"
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     0,
+     10.1
+    ],
+    "p1": [
+     0,
+     15.9
+    ],
+    "width": 3.8
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "usb opening",
+    "distance": 5,
+    "operation": "cut",
+    "targets": [
+     "Ferrule"
+    ],
+    "name": "usb opening cut"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": {
+     "origin": [
+      0,
+      6.3,
+      0
+     ],
+     "x_dir": [
+      1,
+      0,
+      0
+     ],
+     "y_dir": [
+      0,
+      0,
+      1
+     ]
+    },
+    "name": "head front"
+   }
+  },
+  {
+   "command": "sketch.rectangle.rounded",
+   "params": {
+    "p0": [
+     64.0,
+     41.4
+    ],
+    "p1": [
+     86.0,
+     66.1
+    ],
+    "radius": 4.18
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "head front",
+    "distance": 12.6,
+    "name": "head front ext",
+    "body_name": "Head",
+    "operation": "new"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": {
+     "origin": [
+      45.0,
+      0,
+      0
+     ],
+     "x_dir": [
+      0,
+      1,
+      0
+     ],
+     "y_dir": [
+      0,
+      0,
+      1
+     ]
+    },
+    "name": "head side"
+   }
+  },
+  {
+   "command": "sketch.rectangle.rounded",
+   "params": {
+    "p0": [
+     -5.3,
+     42.0
+    ],
+    "p1": [
+     5.3,
+     65.5
+    ],
+    "radius": 2.438
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "head side",
+    "distance": 60,
+    "operation": "intersect",
+    "targets": [
+     "Head"
+    ],
+    "name": "head side cut"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": {
+     "origin": [
+      0,
+      -3.45,
+      0
+     ],
+     "x_dir": [
+      1,
+      0,
+      0
+     ],
+     "y_dir": [
+      0,
+      0,
+      1
+     ]
+    },
+    "name": "seam front"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     58.0,
+     36.0
+    ],
+    "p1": [
+     92.0,
+     71.5
+    ]
+   }
+  },
+  {
+   "command": "sketch.rectangle.rounded",
+   "params": {
+    "p0": [
+     64.5,
+     42.5
+    ],
+    "p1": [
+     85.5,
+     65.0
+    ],
+    "radius": 3.58
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "seam front",
+    "distance": 0.5,
+    "operation": "cut",
+    "targets": [
+     "Head"
+    ],
+    "name": "seam front cut"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": {
+     "origin": [
+      0,
+      3.95,
+      0
+     ],
+     "x_dir": [
+      1,
+      0,
+      0
+     ],
+     "y_dir": [
+      0,
+      0,
+      1
+     ]
+    },
+    "name": "seam back"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     58.0,
+     36.0
+    ],
+    "p1": [
+     92.0,
+     71.5
+    ]
+   }
+  },
+  {
+   "command": "sketch.rectangle.rounded",
+   "params": {
+    "p0": [
+     64.5,
+     42.5
+    ],
+    "p1": [
+     85.5,
+     65.0
+    ],
+    "radius": 3.58
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "seam back",
+    "distance": 0.5,
+    "operation": "cut",
+    "targets": [
+     "Head"
+    ],
+    "name": "seam back cut"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": 62.5,
+    "name": "pill pockets"
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     68.29,
+     0
+    ],
+    "p1": [
+     72.03,
+     0
+    ],
+    "width": 1.54
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     77.97,
+     0
+    ],
+    "p1": [
+     81.71,
+     0
+    ],
+    "width": 1.54
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "pill pockets",
+    "distance": 4,
+    "operation": "cut",
+    "targets": [
+     "Head"
+    ],
+    "name": "pill pockets cut"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": 64.0,
+    "name": "pill 1"
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     68.29,
+     0
+    ],
+    "p1": [
+     72.03,
+     0
+    ],
+    "width": 1.54
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "pill 1",
+    "distance": 1.2,
+    "name": "pill 1 ext",
+    "body_name": "Pill 1",
+    "operation": "new"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": 64.0,
+    "name": "pill 2"
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     77.97,
+     0
+    ],
+    "p1": [
+     81.71,
+     0
+    ],
+    "width": 1.54
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "pill 2",
+    "distance": 1.2,
+    "name": "pill 2 ext",
+    "body_name": "Pill 2",
+    "operation": "new"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": {
+     "origin": [
+      0,
+      0.2,
+      0
+     ],
+     "x_dir": [
+      1,
+      0,
+      0
+     ],
+     "y_dir": [
+      0,
+      0,
+      1
+     ]
+    },
+    "name": "prong L"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      66.6,
+      42.0
+     ],
+     [
+      71.4,
+      42.0
+     ],
+     [
+      71.4,
+      6.05
+     ],
+     [
+      69.0,
+      0
+     ],
+     [
+      66.6,
+      6.05
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "prong L",
+    "distance": 2.6,
+    "name": "prong L ext",
+    "body_name": "Prong L",
+    "operation": "new"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": {
+     "origin": [
+      0,
+      0.2,
+      0
+     ],
+     "x_dir": [
+      1,
+      0,
+      0
+     ],
+     "y_dir": [
+      0,
+      0,
+      1
+     ]
+    },
+    "name": "prong R"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      78.6,
+      42.0
+     ],
+     [
+      83.4,
+      42.0
+     ],
+     [
+      83.4,
+      6.05
+     ],
+     [
+      81.0,
+      0
+     ],
+     [
+      78.6,
+      6.05
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "prong R",
+    "distance": 2.6,
+    "name": "prong R ext",
+    "body_name": "Prong R",
+    "operation": "new"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": {
+     "origin": [
+      0,
+      -6,
+      0
+     ],
+     "x_dir": [
+      1,
+      0,
+      0
+     ],
+     "y_dir": [
+      0,
+      0,
+      1
+     ]
+    },
+    "name": "button hole"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     0,
+     165.0
+    ],
+    "radius": 7.7
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "button hole",
+    "distance": 10,
+    "operation": "cut",
+    "targets": [
+     "Shaft"
+    ],
+    "name": "button hole cut"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": {
+     "origin": [
+      0,
+      -5,
+      0
+     ],
+     "x_dir": [
+      1,
+      0,
+      0
+     ],
+     "y_dir": [
+      0,
+      0,
+      1
+     ]
+    },
+    "name": "mic pinhole"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     0,
+     292.0
+    ],
+    "radius": 0.5
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "mic pinhole",
+    "distance": 7,
+    "operation": "cut",
+    "targets": [
+     "Shaft"
+    ],
+    "name": "mic hole cut"
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "target": "Screen Frame",
+    "tools": [
+     "Shaft"
+    ],
+    "operation": "cut",
+    "keep_tools": true,
+    "name": "frame trim"
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "target": "Button Rim",
+    "tools": [
+     "Shaft"
+    ],
+    "operation": "cut",
+    "keep_tools": true,
+    "name": "rim trim"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": {
+     "origin": [
+      0,
+      -8.3917,
+      0
+     ],
+     "x_dir": [
+      1,
+      0,
+      0
+     ],
+     "y_dir": [
+      0,
+      0,
+      1
+     ]
+    },
+    "name": "lens window"
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     0,
+     228.8
+    ],
+    "p1": [
+     0,
+     263.2
+    ],
+    "width": 10.4
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "lens window",
+    "distance": 4,
+    "direction": "negative",
+    "operation": "cut",
+    "targets": [
+     "Shaft"
+    ],
+    "name": "lens window cut"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": {
+     "origin": [
+      0,
+      0,
+      0
+     ],
+     "x_dir": [
+      1,
+      0,
+      0
+     ],
+     "y_dir": [
+      0,
+      0,
+      1
+     ]
+    },
+    "name": "shaft cavity"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      0,
+      26.0
+     ],
+     [
+      12.32,
+      26.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.spline.fit_point",
+   "params": {
+    "points": [
+     [
+      12.32,
+      26.0
+     ],
+     [
+      12.26,
+      40
+     ],
+     [
+      12.0,
+      80
+     ],
+     [
+      11.72,
+      120
+     ],
+     [
+      11.2,
+      160
+     ],
+     [
+      10.4,
+      200
+     ],
+     [
+      9.72,
+      230
+     ],
+     [
+      9.12,
+      250
+     ],
+     [
+      8.4,
+      270
+     ],
+     [
+      7.6,
+      290
+     ],
+     [
+      6.7,
+      310
+     ],
+     [
+      5.5,
+      330
+     ],
+     [
+      4.3,
+      350
+     ],
+     [
+      3.6,
+      362
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      3.6,
+      362
+     ],
+     [
+      0,
+      362
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      0,
+      362
+     ],
+     [
+      0,
+      26.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.revolve",
+   "params": {
+    "sketch": "shaft cavity",
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Shaft",
+     "Button"
+    ],
+    "name": "shaft cavity rev"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": 354,
+    "name": "wire channel"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     0,
+     0
+    ],
+    "radius": 2.0
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "wire channel",
+    "distance": 15.2,
+    "operation": "cut",
+    "targets": [
+     "Shaft",
+     "Collar"
+    ],
+    "name": "wire channel cut"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": {
+     "origin": [
+      0,
+      -8.3,
+      0
+     ],
+     "x_dir": [
+      1,
+      0,
+      0
+     ],
+     "y_dir": [
+      0,
+      0,
+      1
+     ]
+    },
+    "name": "button stem"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     1.3,
+     165.0
+    ],
+    "radius": 1.6
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "button stem",
+    "distance": 3.2,
+    "operation": "join",
+    "targets": [
+     "Button"
+    ],
+    "name": "button stem ext"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": {
+     "origin": [
+      0,
+      0,
+      0
+     ],
+     "x_dir": [
+      1,
+      0,
+      0
+     ],
+     "y_dir": [
+      0,
+      0,
+      1
+     ]
+    },
+    "name": "ferrule cavity"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      0,
+      1.8
+     ],
+     [
+      6.0,
+      1.85
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.spline.fit_point",
+   "params": {
+    "points": [
+     [
+      6.0,
+      1.85
+     ],
+     [
+      11.0,
+      2.2
+     ],
+     [
+      13.6,
+      2.9
+     ],
+     [
+      15.0,
+      4.0
+     ],
+     [
+      15.8,
+      5.4
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      15.8,
+      5.4
+     ],
+     [
+      15.8,
+      24.4
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.spline.fit_point",
+   "params": {
+    "points": [
+     [
+      15.8,
+      24.4
+     ],
+     [
+      15.4,
+      26.0
+     ],
+     [
+      14.0,
+      27.3
+     ],
+     [
+      12.32,
+      28.3
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      12.32,
+      28.3
+     ],
+     [
+      12.32,
+      29.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      12.32,
+      29.0
+     ],
+     [
+      0,
+      29.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      0,
+      29.0
+     ],
+     [
+      0,
+      1.8
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.revolve",
+   "params": {
+    "sketch": "ferrule cavity",
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Ferrule"
+    ],
+    "name": "ferrule cavity rev"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": 366.0,
+    "name": "orb seat"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     0,
+     0
+    ],
+    "radius": 12
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "orb seat",
+    "distance": 3.0,
+    "operation": "cut",
+    "targets": [
+     "Orb"
+    ],
+    "name": "orb seat cut"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": 368.5,
+    "name": "orb bore"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     0,
+     0
+    ],
+    "radius": 7.2
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "orb bore",
+    "distance": 5.7,
+    "operation": "cut",
+    "targets": [
+     "Orb"
+    ],
+    "name": "orb bore cut"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": {
+     "origin": [
+      1.55,
+      0,
+      0
+     ],
+     "x_dir": [
+      0,
+      1,
+      0
+     ],
+     "y_dir": [
+      0,
+      0,
+      1
+     ]
+    },
+    "name": "rails front"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      -12.458,
+      86.0
+     ],
+     [
+      -12.4132,
+      92.4
+     ],
+     [
+      -12.3684,
+      98.8
+     ],
+     [
+      -12.3236,
+      105.2
+     ],
+     [
+      -12.2788,
+      111.6
+     ],
+     [
+      -12.234,
+      118.0
+     ],
+     [
+      -12.1628,
+      124.4
+     ],
+     [
+      -12.0796,
+      130.8
+     ],
+     [
+      -11.9964,
+      137.2
+     ],
+     [
+      -11.9132,
+      143.6
+     ],
+     [
+      -11.83,
+      150.0
+     ],
+     [
+      -7.7,
+      150
+     ],
+     [
+      -7.7,
+      86
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      -11.1,
+      190.0
+     ],
+     [
+      -10.97,
+      196.5
+     ],
+     [
+      -10.832,
+      203.0
+     ],
+     [
+      -7.7,
+      203.0
+     ],
+     [
+      -7.7,
+      190
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      -10.7413,
+      207.0
+     ],
+     [
+      -10.645,
+      211.25
+     ],
+     [
+      -10.5487,
+      215.5
+     ],
+     [
+      -4.2,
+      215.5
+     ],
+     [
+      -4.2,
+      207.0
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      -8.82,
+      272.0
+     ],
+     [
+      -8.7,
+      275.0
+     ],
+     [
+      -8.58,
+      278.0
+     ],
+     [
+      -4.2,
+      278
+     ],
+     [
+      -4.2,
+      272
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "rails front",
+    "distance": 2.7,
+    "operation": "join",
+    "targets": [
+     "Shaft"
+    ],
+    "name": "rails front ext"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": {
+     "origin": [
+      2.35,
+      0,
+      0
+     ],
+     "x_dir": [
+      0,
+      1,
+      0
+     ],
+     "y_dir": [
+      0,
+      0,
+      1
+     ]
+    },
+    "name": "rail slots front"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     -7.6,
+     85
+    ],
+    "p1": [
+     -8.8,
+     151
+    ]
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     -7.6,
+     189
+    ],
+    "p1": [
+     -8.8,
+     204.0
+    ]
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     -4.1,
+     206.0
+    ],
+    "p1": [
+     -5.3,
+     216.5
+    ]
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     -4.1,
+     271
+    ],
+    "p1": [
+     -5.3,
+     279
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "rail slots front",
+    "distance": 1.1,
+    "operation": "cut",
+    "targets": [
+     "Shaft"
+    ],
+    "name": "rail slots front cut"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": {
+     "origin": [
+      1.55,
+      0,
+      0
+     ],
+     "x_dir": [
+      0,
+      1,
+      0
+     ],
+     "y_dir": [
+      0,
+      0,
+      1
+     ]
+    },
+    "name": "rails back"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      8.76,
+      273.5
+     ],
+     [
+      8.515,
+      279.625
+     ],
+     [
+      8.27,
+      285.75
+     ],
+     [
+      8.0156,
+      291.875
+     ],
+     [
+      7.74,
+      298.0
+     ],
+     [
+      4.2,
+      298.0
+     ],
+     [
+      4.2,
+      273.5
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      10.22,
+      230.0
+     ],
+     [
+      10.0225,
+      236.5833
+     ],
+     [
+      9.825,
+      243.1667
+     ],
+     [
+      9.6275,
+      249.75
+     ],
+     [
+      9.392,
+      256.3333
+     ],
+     [
+      9.155,
+      262.9167
+     ],
+     [
+      8.918,
+      269.5
+     ],
+     [
+      5.7,
+      269.5
+     ],
+     [
+      5.7,
+      230
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      10.7413,
+      207.0
+     ],
+     [
+      10.662,
+      210.5
+     ],
+     [
+      10.5827,
+      214.0
+     ],
+     [
+      4.2,
+      214
+     ],
+     [
+      4.2,
+      207.0
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      11.14,
+      188.0
+     ],
+     [
+      10.99,
+      195.5
+     ],
+     [
+      10.832,
+      203.0
+     ],
+     [
+      7.7,
+      203.0
+     ],
+     [
+      7.7,
+      188.0
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      12.458,
+      86.0
+     ],
+     [
+      12.4147,
+      92.1818
+     ],
+     [
+      12.3715,
+      98.3636
+     ],
+     [
+      12.3282,
+      104.5455
+     ],
+     [
+      12.2849,
+      110.7273
+     ],
+     [
+      12.2416,
+      116.9091
+     ],
+     [
+      12.1798,
+      123.0909
+     ],
+     [
+      12.0995,
+      129.2727
+     ],
+     [
+      12.0191,
+      135.4545
+     ],
+     [
+      11.9387,
+      141.6364
+     ],
+     [
+      11.8584,
+      147.8182
+     ],
+     [
+      11.778,
+      154.0
+     ],
+     [
+      7.7,
+      154.0
+     ],
+     [
+      7.7,
+      86
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "rails back",
+    "distance": 2.7,
+    "operation": "join",
+    "targets": [
+     "Shaft"
+    ],
+    "name": "rails back ext"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": {
+     "origin": [
+      2.35,
+      0,
+      0
+     ],
+     "x_dir": [
+      0,
+      1,
+      0
+     ],
+     "y_dir": [
+      0,
+      0,
+      1
+     ]
+    },
+    "name": "rail slots back"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     4.1,
+     272.5
+    ],
+    "p1": [
+     5.3,
+     299.0
+    ]
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     5.6,
+     229
+    ],
+    "p1": [
+     6.8,
+     270.5
+    ]
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     4.1,
+     206.0
+    ],
+    "p1": [
+     5.3,
+     215
+    ]
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     7.6,
+     187.0
+    ],
+    "p1": [
+     8.8,
+     204.0
+    ]
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     7.6,
+     85
+    ],
+    "p1": [
+     8.8,
+     155.0
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "rail slots back",
+    "distance": 1.1,
+    "operation": "cut",
+    "targets": [
+     "Shaft"
+    ],
+    "name": "rail slots back cut"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 5.0,
+    "height": 7.2414,
+    "base": [
+     3.4,
+     -10.5,
+     7.5
+    ],
+    "axis": "X",
+    "operation": "join",
+    "targets": [
+     "Ferrule"
+    ],
+    "name": "foot post 1"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 5.0,
+    "height": 7.2414,
+    "base": [
+     3.4,
+     -10.5,
+     18.5
+    ],
+    "axis": "X",
+    "operation": "join",
+    "targets": [
+     "Ferrule"
+    ],
+    "name": "foot post 2"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": {
+     "origin": [
+      2.9,
+      0,
+      0
+     ],
+     "x_dir": [
+      0,
+      1,
+      0
+     ],
+     "y_dir": [
+      0,
+      0,
+      1
+     ]
+    },
+    "name": "post pilots"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     -10.5,
+     7.5
+    ],
+    "diameter": 1.7
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     -10.5,
+     18.5
+    ],
+    "diameter": 1.7
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "post pilots",
+    "distance": 6,
+    "operation": "cut",
+    "targets": [
+     "Ferrule"
+    ],
+    "name": "post pilots cut"
+   }
+  },
+  {
+   "command": "solid.split_body",
+   "params": {
+    "body": "Shaft",
+    "plane": "XZ",
+    "name": "shaft split"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": {
+     "origin": [
+      2.4,
+      0,
+      0
+     ],
+     "x_dir": [
+      0,
+      1,
+      0
+     ],
+     "y_dir": [
+      0,
+      0,
+      1
+     ]
+    },
+    "name": "w pcb"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      12.0,
+      3.0
+     ],
+     [
+      -11.0,
+      3.0
+     ],
+     [
+      -14.0,
+      6.0
+     ],
+     [
+      -14.0,
+      24.0
+     ],
+     [
+      -8.5,
+      24.0
+     ],
+     [
+      -8.5,
+      156.0
+     ],
+     [
+      -6.5,
+      156.0
+     ],
+     [
+      -6.5,
+      186.0
+     ],
+     [
+      -8.5,
+      186.0
+     ],
+     [
+      -8.5,
+      205.0
+     ],
+     [
+      -5.0,
+      205.0
+     ],
+     [
+      -5.0,
+      217.5
+     ],
+     [
+      -6.2,
+      217.5
+     ],
+     [
+      -6.2,
+      228.5
+     ],
+     [
+      -3.4,
+      228.5
+     ],
+     [
+      -3.4,
+      268.0
+     ],
+     [
+      -5.0,
+      268.0
+     ],
+     [
+      -5.0,
+      300.0
+     ],
+     [
+      5.0,
+      300.0
+     ],
+     [
+      5.0,
+      271.5
+     ],
+     [
+      6.5,
+      271.5
+     ],
+     [
+      6.5,
+      221.5
+     ],
+     [
+      5.0,
+      221.5
+     ],
+     [
+      5.0,
+      205.0
+     ],
+     [
+      8.5,
+      205.0
+     ],
+     [
+      8.5,
+      186.0
+     ],
+     [
+      5.8,
+      186.0
+     ],
+     [
+      5.8,
+      156.0
+     ],
+     [
+      8.5,
+      156.0
+     ],
+     [
+      8.5,
+      24.0
+     ],
+     [
+      14.0,
+      24.0
+     ],
+     [
+      14.0,
+      5.0
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     -10.5,
+     7.5
+    ],
+    "diameter": 2.2
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     -10.5,
+     18.5
+    ],
+    "diameter": 2.2
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "w pcb",
+    "distance": 1.0,
+    "name": "w pcb ext",
+    "body_name": "W PCB",
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 0.8,
+    "width": 21,
+    "height": 17.8,
+    "center": [
+     2.0,
+     3.8,
+     13.0
+    ],
+    "name": "w xiao",
+    "body_name": "W XIAO",
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 1.6,
+    "width": 12,
+    "height": 12,
+    "center": [
+     0.8,
+     2.3,
+     13.0
+    ],
+    "operation": "join",
+    "targets": [
+     "W XIAO"
+    ],
+    "name": "xiao shield"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": {
+     "origin": [
+      0,
+      15.5,
+      0
+     ],
+     "x_dir": [
+      1,
+      0,
+      0
+     ],
+     "y_dir": [
+      0,
+      0,
+      1
+     ]
+    },
+    "name": "w usb"
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     0.0,
+     10.13
+    ],
+    "p1": [
+     0.0,
+     15.87
+    ],
+    "width": 3.2
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "w usb",
+    "distance": 7.35,
+    "name": "w usb ext",
+    "body_name": "W XIAO USB-C",
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 1.6,
+    "width": 3.5,
+    "height": 3.5,
+    "center": [
+     1.6,
+     -4.75,
+     165.0
+    ],
+    "name": "w button sw",
+    "body_name": "W Button SW",
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 1.2,
+    "height": 1.6,
+    "base": [
+     1.6,
+     -6.45,
+     165.0
+    ],
+    "axis": [
+     0,
+     -1,
+     0
+    ],
+    "operation": "join",
+    "targets": [
+     "W Button SW"
+    ],
+    "name": "sw plunger"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 2.0,
+    "width": 12.6,
+    "height": 7.9,
+    "center": [
+     1.4,
+     0.0,
+     223.95
+    ],
+    "name": "w fpc conn",
+    "body_name": "W FPC Conn",
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 1.0,
+    "width": 2.65,
+    "height": 3.5,
+    "center": [
+     1.9,
+     -3.0,
+     289.0
+    ],
+    "name": "w mic",
+    "body_name": "W Mic",
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 2.9,
+    "width": 7.0,
+    "height": 4.3,
+    "center": [
+     0.95,
+     0.0,
+     295.3
+    ],
+    "name": "w tip conn",
+    "body_name": "W Tip Conn",
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 6.0,
+    "width": 20,
+    "height": 50,
+    "center": [
+     -0.8,
+     0.0,
+     56.0
+    ],
+    "name": "w battery",
+    "body_name": "W Battery",
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 11.0,
+    "width": 3.0,
+    "height": 15.0,
+    "center": [
+     0,
+     7.6,
+     173.0
+    ],
+    "name": "w speaker",
+    "body_name": "W Speaker",
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 13.5,
+    "width": 1.5,
+    "height": 28.0,
+    "center": [
+     0,
+     -4.75,
+     246.0
+    ],
+    "name": "w screen glass",
+    "body_name": "W Screen Glass",
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 3.0,
+    "height": 1.0,
+    "base": [
+     3.45,
+     -3.0,
+     289.0
+    ],
+    "axis": "X",
+    "name": "w mic boot",
+    "body_name": "W Mic Boot",
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 14.0,
+    "height": 1.6,
+    "base": [
+     0,
+     0,
+     369.6
+    ],
+    "name": "w orb disc",
+    "body_name": "W Orb Disc",
+    "operation": "new"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": {
+     "origin": [
+      0,
+      4.6,
+      0
+     ],
+     "x_dir": [
+      1,
+      0,
+      0
+     ],
+     "y_dir": [
+      0,
+      0,
+      1
+     ]
+    },
+    "name": "head cavity front"
+   }
+  },
+  {
+   "command": "sketch.rectangle.rounded",
+   "params": {
+    "p0": [
+     65.2,
+     43.2
+    ],
+    "p1": [
+     84.8,
+     64.3
+    ],
+    "radius": 2.98
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "head cavity front",
+    "distance": 9.2,
+    "name": "head cavity ext",
+    "body_name": "head cavity",
+    "operation": "new"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": {
+     "origin": [
+      45.0,
+      0,
+      0
+     ],
+     "x_dir": [
+      0,
+      1,
+      0
+     ],
+     "y_dir": [
+      0,
+      0,
+      1
+     ]
+    },
+    "name": "head cavity side"
+   }
+  },
+  {
+   "command": "sketch.rectangle.rounded",
+   "params": {
+    "p0": [
+     -4.1,
+     42.7
+    ],
+    "p1": [
+     4.1,
+     64.8
+    ],
+    "radius": 1.238
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "head cavity side",
+    "distance": 60,
+    "operation": "intersect",
+    "targets": [
+     "head cavity"
+    ],
+    "name": "head cavity side cut"
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "target": "Head",
+    "tools": [
+     "head cavity"
+    ],
+    "operation": "cut",
+    "name": "head hollow"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": 41.5,
+    "name": "tine slots"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     67.2,
+     -1.75
+    ],
+    "p1": [
+     70.8,
+     -0.45
+    ]
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     79.2,
+     -1.75
+    ],
+    "p1": [
+     82.8,
+     -0.45
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "tine slots",
+    "distance": 2.2,
+    "operation": "cut",
+    "targets": [
+     "Head"
+    ],
+    "name": "tine slots cut"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": {
+     "origin": [
+      0,
+      -0.45,
+      0
+     ],
+     "x_dir": [
+      1,
+      0,
+      0
+     ],
+     "y_dir": [
+      0,
+      0,
+      1
+     ]
+    },
+    "name": "sleeve slots"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     67.2,
+     7.1
+    ],
+    "p1": [
+     70.8,
+     43.0
+    ]
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     79.2,
+     7.1
+    ],
+    "p1": [
+     82.8,
+     43.0
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "sleeve slots",
+    "distance": 1.3,
+    "operation": "cut",
+    "targets": [
+     "Prong L",
+     "Prong R"
+    ],
+    "name": "sleeve slots cut"
+   }
+  },
+  {
+   "command": "solid.split_body",
+   "params": {
+    "body": "Head",
+    "plane": {
+     "origin": [
+      0,
+      3.7,
+      0
+     ],
+     "normal": [
+      0,
+      1,
+      0
+     ]
+    },
+    "name": "head split"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 3.0,
+    "height": 2.98,
+    "base": [
+     66.6,
+     -4.6,
+     60.75
+    ],
+    "axis": "Y",
+    "operation": "join",
+    "targets": [
+     "Head (1)"
+    ],
+    "name": "front rib 1"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 3.0,
+    "height": 5.18,
+    "base": [
+     66.6,
+     -0.58,
+     60.75
+    ],
+    "axis": "Y",
+    "operation": "join",
+    "targets": [
+     "Head"
+    ],
+    "name": "back rib 1"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 3.0,
+    "height": 2.98,
+    "base": [
+     83.4,
+     -4.6,
+     60.75
+    ],
+    "axis": "Y",
+    "operation": "join",
+    "targets": [
+     "Head (1)"
+    ],
+    "name": "front rib 2"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 3.0,
+    "height": 5.18,
+    "base": [
+     83.4,
+     -0.58,
+     60.75
+    ],
+    "axis": "Y",
+    "operation": "join",
+    "targets": [
+     "Head"
+    ],
+    "name": "back rib 2"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": {
+     "origin": [
+      0,
+      -0.6,
+      0
+     ],
+     "x_dir": [
+      1,
+      0,
+      0
+     ],
+     "y_dir": [
+      0,
+      0,
+      1
+     ]
+    },
+    "name": "s pcb"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      67.4,
+      7.6
+     ],
+     [
+      70.6,
+      7.6
+     ],
+     [
+      70.6,
+      43.8
+     ],
+     [
+      79.4,
+      43.8
+     ],
+     [
+      79.4,
+      7.6
+     ],
+     [
+      82.6,
+      7.6
+     ],
+     [
+      82.6,
+      43.8
+     ],
+     [
+      84.5,
+      46.0
+     ],
+     [
+      84.5,
+      61.5
+     ],
+     [
+      82.5,
+      63.5
+     ],
+     [
+      67.5,
+      63.5
+     ],
+     [
+      65.5,
+      61.5
+     ],
+     [
+      65.5,
+      46.0
+     ],
+     [
+      67.4,
+      43.8
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "s pcb",
+    "distance": 1.0,
+    "name": "s pcb ext",
+    "body_name": "S PCB",
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 13.6,
+    "width": 4.2,
+    "height": 18.8,
+    "center": [
+     75.0,
+     1.5,
+     53.65
+    ],
+    "name": "s coin",
+    "body_name": "S Coin Holder",
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 14.0,
+    "height": 0.6,
+    "base": [
+     75.0,
+     -4.1,
+     53.65
+    ],
+    "axis": "Y",
+    "name": "s coil",
+    "body_name": "S Coil",
+    "operation": "new"
+   }
+  },
+  {
+   "command": "browser.visibility",
+   "params": {
+    "visible": false,
+    "folder": "sketches"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "Shaft"
+    ],
+    "color": "#7b4a2d"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "Ferrule"
+    ],
+    "color": "#c8963e"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "Bead Ring"
+    ],
+    "color": "#c8963e"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "Collar"
+    ],
+    "color": "#c8963e"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "Orb"
+    ],
+    "color": "#eef5ff",
+    "opacity": 0.35
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "Orb Glow"
+    ],
+    "color": "#fff1b8"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "Screen Frame"
+    ],
+    "color": "#1b130d"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "Cover Lens"
+    ],
+    "color": "#0e0c0b"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "Screen"
+    ],
+    "color": "#10301a"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "Button"
+    ],
+    "color": "#d8a84a"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "Button Rim"
+    ],
+    "color": "#c8963e"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "Mic Ring"
+    ],
+    "color": "#c8963e"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "Head"
+    ],
+    "color": "#5d6166"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "Pill 1"
+    ],
+    "color": "#2a2c2e"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "Pill 2"
+    ],
+    "color": "#2a2c2e"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "Prong L"
+    ],
+    "color": "#c9cdd1"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "Prong R"
+    ],
+    "color": "#c9cdd1"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "W PCB"
+    ],
+    "color": "#1d3b2a"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "W XIAO"
+    ],
+    "color": "#1f2a36"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "W XIAO USB-C"
+    ],
+    "color": "#c0c4c8"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "W Button SW"
+    ],
+    "color": "#4a4a4a"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "W FPC Conn"
+    ],
+    "color": "#e8e2d0"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "W Mic"
+    ],
+    "color": "#9a9a9a"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "W Tip Conn"
+    ],
+    "color": "#f0ead8"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "W Battery"
+    ],
+    "color": "#b9c2cc"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "W Speaker"
+    ],
+    "color": "#2b2b2b"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "W Screen Glass"
+    ],
+    "color": "#202426"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "W Mic Boot"
+    ],
+    "color": "#d9d4c7"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "W Orb Disc"
+    ],
+    "color": "#f4f1ea"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "S PCB"
+    ],
+    "color": "#1d3b2a"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "S Coin Holder"
+    ],
+    "color": "#2a2a2a"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "S Coil"
+    ],
+    "color": "#b8733a"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "Shaft (1)"
+    ],
+    "color": "#7b4a2d"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "Head (1)"
+    ],
+    "color": "#5d6166"
+   }
+  }
+ ]
+}

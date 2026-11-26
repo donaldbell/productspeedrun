@@ -1,0 +1,9 @@
+leo-gpt-image-2.6-sunburst / openai/gpt-image-2.6-sunburst
+cost: 44 API credits
+revised from: 4-model/render-leo-gpt-image-2.6-sunburst-20261125-211143.jpg
+feedback: Make the wand about 16 inches long in total, not longer. Check the soil moisture sensor's size against reference photos of standard sensors, which are usually four to five inches tall, and shrink it to match. Change the crystal ball on top of the wand from clear to opaque so it no longer looks crystal clear.
+refs: 4-model/render-leo-gpt-image-2.6-sunburst-20261125-211143.jpg
+
+Edit this image. Change only this: Make the wand about 16 inches long in total, not longer. Check the soil moisture sensor's size against reference photos of standard sensors, which are usually four to five inches tall, and shrink it to match. Change the crystal ball on top of the wand from clear to opaque so it no longer looks crystal clear.
+
+Keep everything else exactly as it is: the composition and framing, the product's shape, proportions and features, the colours, materials, lighting, drawing style and any text. Don't add, remove or move anything else.

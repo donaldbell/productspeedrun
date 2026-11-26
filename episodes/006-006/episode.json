@@ -1,0 +1,92 @@
+{
+  "slug": "006-006",
+  "number": 6,
+  "title": "006",
+  "createdAt": "2026-11-24T17:24:58.320Z",
+  "stage": 7,
+  "roll": [
+    {
+      "bucket": "Connect",
+      "group": "Hardware",
+      "label": "NFC"
+    },
+    {
+      "bucket": "Sense",
+      "group": "Hardware",
+      "label": "Soil moisture"
+    },
+    {
+      "bucket": "Form factor",
+      "group": "Flavor",
+      "label": "Snow globe"
+    },
+    {
+      "bucket": "Vibe",
+      "group": "Flavor",
+      "label": "Vintage radio"
+    },
+    {
+      "bucket": "Twist",
+      "group": "Flavor",
+      "label": "Works fully offline"
+    }
+  ],
+  "brief": {
+    "name": "Plantasia",
+    "pitch": "A magic wand that reads houseplant soil moisture, indicating whether your plant is healthy using a built-in screen and audio feedback.",
+    "what": "A handheld NFC-reading wand reads a houseplant's soil moisture and health from a soil moisture sensor with an embedded NFC tag, shows the readings on its screen, and provides an audio indication on whether the plant is healthy, unhealthy, or dead. The wand also takes optional voice notes associated with the plant, translates it to text , and stores the note and plant health data on the device which  you can export to a computer over USB. If a plant hasn't been checked in awhile, an onboard LED on the wand lights up to indicate the plant may need attention.",
+    "who": "Houseplant owners who treat their plants like pets and enjoy a playful, ritual-style check-in on their plant's health, especially whimsical fantasy and cosplay fans who like tech that improves plant life but doesn't look techy, clinical, or computer-like.",
+    "electronics": "Main unit (the wand): ESP32 microcontroller, NFC reader, rechargeable battery, USB charging circuit, USB port for data transfer to a computer, color-changing LED, microphone for voice input, small speaker or piezo buzzer for audio feedback, power button, multifunction button for taking a reading, microSD card slot for storing dictated voice memo audio files.\n\nSoil moisture sensor unit: small battery (coin cell), traditional soil moisture sensor, onboard memory for storing periodic moisture readings, NFC tag, timer or light sensor for timing when new readings are taken.",
+    "design": "Fantasy prop, Disney gift-shop feel, Harry Potter-style magic wand\nReads as a costume accessory, not a tech product or hardware-store tool\nGood production value\nStylized wizard's wand silhouette\nSnow globe-style miniature crystal ball on top as the focal point, lit by the LED\nSmall speaker grille on the outside\nSoil moisture sensor: plain, standard-looking, nothing fancy",
+    "looksLike": "Shaped like a typical fairy magic wand, in the style of a stylized wizard's wand silhouette, about 16 inches long and no longer. The body must be large enough to fit all of the components. A snow globe-style miniature crystal ball sits at the top as the focal point. The soil moisture sensor follows the usual format of a soil moisture sensor, a plain, standard-looking unit with two prongs that go down into the soil and nothing fancy about its appearance.",
+    "outside": "All right, so the wand I imagine is going to look very much like a stylized wizards magic wand with a snow globe like miniature kind of crystal ball at the top that is used for lighting up to indicate whether or not the plants might need your attention or maybe it even lights up green and happy when it scans a plant that is clearly happy that wand is also going to have the USB port. It's going to have a multifunction button that you can use to powered on and maybe trigger different functions like the voice memo feature they'll be probably a small speaker grill on the outside so that sounds that emitted can be heard. The soil moisture sensor is mostly standard looking non-descriptive soil, moisture reader with the two capacity of prongs that go down to the soil it need not look like anything fancy.",
+    "boardStyle": "carrier",
+    "units": [
+      {
+        "key": "wand",
+        "name": "Wand",
+        "does": "Reads NFC tag from sensor, displays findings on screen, takes voice notes, plays audio.",
+        "electronics": "",
+        "size": ""
+      },
+      {
+        "key": "soil-moisture-sensor",
+        "name": "Soil moisture sensor",
+        "does": "small battery (coin cell), traditional soil moisture sensor, onboard memory for storing periodic moisture readings, NFC tag, timer or light sensor for timing when new readings are taken.",
+        "electronics": "",
+        "size": ""
+      }
+    ]
+  },
+  "prompts": {
+    "3-layout": "Now turn this same product into an industrial designer's control drawing: the product drawn as exact front, side and top orthographic views at the same scale, plus one three-quarter view, with clean outer silhouettes and the parting lines and colour splits drawn in. Keep every shape and detail exactly as in the concept art. This can be black and white line art.\n\nDraw only the outside of the product: no circuit boards, batteries or other parts inside, no exploded views, and no parts list or notes. Use exactly the buttons, ports, lights, grilles and other features in the concept art, in the same places, without adding new ones. Leave out dimension numbers. Draw each of the 2 devices (Wand, Soil moisture sensor) in its own set of views.\n\nFor reference, here's the product: It's a handheld NFC-reading wand reads a houseplant's soil moisture and health from a soil moisture sensor with an embedded NFC tag, shows the readings on its screen, and provides an audio indication on whether the plant is healthy, unhealthy, or dead. The wand also takes optional voice notes associated with the plant, translates it to text , and stores the note and plant health data on the device which you can export to a computer over USB. If a plant hasn't been checked in awhile, an onboard LED on the wand lights up to indicate the plant may need attention. It's made for houseplant owners who treat their plants like pets and enjoy a playful, ritual-style check-in on their plant's health, especially whimsical fantasy and cosplay fans who like tech that improves plant life but doesn't look techy, clinical, or computer-like. On the outside: all right, so the wand I imagine is going to look very much like a stylized wizards magic wand with a snow globe like miniature kind of crystal ball at the top that is used for lighting up to indicate whether or not the plants might need your attention or maybe it even lights up green and happy when it scans a plant that is clearly happy that wand is also going to have the USB port. It's going to have a multifunction button that you can use to powered on and maybe trigger different functions like the voice memo feature they'll be probably a small speaker grill on the outside so that sounds that emitted can be heard. The soil moisture sensor is mostly standard looking non-descriptive soil, moisture reader with the two capacity of prongs that go down to the soil it need not look like anything fancy. The design is fantasy prop, Disney gift-shop feel, Harry Potter-style magic wand Reads as a costume accessory, not a tech product or hardware-store tool Good production value Stylized wizard's wand silhouette Snow globe-style miniature crystal ball on top as the focal point, lit by the LED Small speaker grille on the outside Soil moisture sensor: plain, standard-looking, nothing fancy, and it resembles the form factor of Shaped like a typical fairy magic wand, in the style of a stylized wizard's wand silhouette, about 16 inches long and no longer. The body must be large enough to fit all of the components. A snow globe-style miniature crystal ball sits at the top as the focal point. The soil moisture sensor follows the usual format of a soil moisture sensor, a plain, standard-looking unit with two prongs that go down into the soil and nothing fancy about its appearance, at about that size. It's made of 2 separate devices, each with its own enclosure and circuit board: the Wand (reads NFC tag from sensor, displays findings on screen, takes voice notes, plays audio), the Soil moisture sensor (small battery (coin cell), traditional soil moisture sensor, onboard memory for storing periodic moisture readings, NFC tag, timer or light sensor for timing when new readings are taken). Add and label a microphone pinhole near the screen. Make sure there's only a single USB port on the wand, front facing, not sticking out the bottom of the base. The speaker grille in on the back of the wand, not the side or the front. "
+  },
+  "promptEdited": {
+    "3-layout": true,
+    "render": false
+  },
+  "favorites": {
+    "2-concept": "2-concept/leo-gpt-image-2.6-sunburst-20261125-184057.jpg",
+    "3-layout": "3-layout/BEST_tekGemini_Generated_Image_px5t1lpx5t1lpx5t.jpeg",
+    "render": "4-model/render-hero-gpt-image-2.6-sunburst-plantasia-set.jpg",
+    "4-model": "4-model/render-leo-gpt-image-2.6-sunburst-20261125-212050.jpg"
+  },
+  "done": [
+    1,
+    2,
+    3,
+    4,
+    7
+  ],
+  "decision": "keep",
+  "briefRaw": {
+    "what": "All right, so this is a NFC plant life um evaluator that is in two parts. One part is the NFC tag that gets planted into the soil of your house plant. The other part is a kind of a magic wand that can read the NFC tag and the soil moisture associated with that tag in the plant and be able to give you a read out on the wand itself with the screen on the wand that can track the health of your plant and the moisture level and give you some feedback, audio wise of your plant being healthy or or not or dead, and also allows you to dictate in notes, little voice memos into the wand in case you noticed something about your plant that you want to see later or revisit later, and then that data is stored on the wand, but can be taken off of it through a USB connection to have on your computer if you want",
+    "who": "This is ideally for people who have a house plant lifestyle. They really love their plants as their pets and they want to have a more fun kind of ritual of checking in on their plants health and they're also whimsical people who would be the kind of people who would buy magic wand type products of fantasy cosplay type folks who want to use technology to improve the life of their plants, but don't necessarily want to use something that looks very techy and clinical and computer.",
+    "pitch": "A handheld NFC-reading wand reads a houseplant's soil moisture and health from a soil moisture sensor with an embedded NFC tag, shows the readings on its screen, and provides an audio indication on whether the plant is healthy, unhealthy, or dead. The wand also takes optional voice notes associated with the plant, translates it to text , and stores the note and plant health data on the device which  you can export to a computer over USB.",
+    "electronics": "Yeah, all right so in the two parts here that the main part is the wand which bears most of the electronics it's going to have the ESP 32 within it by default. This also an NFC reading capability that needs to be inside there a battery some kind of color changing LED microphone for the voice input and a small speaker. Maybe even something as small as like a PA buzzer kind of speaker to provide sound cues for audio feedback on the plants health the soil moisture sensor part of this really just needs to be a traditional soil moisture sensor, but with some kind of electronics to store periodic updates on the soil moisture information so that one of the NFC is red by the wand that it has relatively up-to-date information about the soil moisture reading and that sensor might also need some kind of timer mechanism or light sensor detection so that it knows when to take new readings of the soil, moisture to store in memory. I was gonna say that the one also needs a button for power, but also maybe a multifunction button for taking a reading there needs to be a USB port for transmitting the information to a computer. Recharge over usb circuit. Then let's also add a microSD card slot here for storing audio files for the dictated voice memos. Ideally, the microcontrloler should be able to run the Cactus Whistle speech to text model. ",
+    "outside": "All right, so the wand I imagine is going to look very much like a stylized wizards magic wand with a snow globe like miniature kind of crystal ball at the top that is used for lighting up to indicate whether or not the plants might need your attention or maybe it even lights up green and happy when it scans a plant that is clearly happy that wand is also going to have the USB port. It's going to have a multifunction button that you can use to powered on and maybe trigger different functions like the voice memo feature they'll be probably a small speaker grill on the outside so that sounds that emitted can be heard. The soil moisture sensor is mostly standard looking non-descriptive soil, moisture reader with the two capacity of prongs that go down to the soil it need not look like anything fancy.",
+    "design": "I like to think of this as almost like a Disney like like a fantasy prop, Harry Potter, kind of magic wand that does not read as a tech product, but really more like a a accessory for a costume, but has a good production value and is especially draws attention to the LED snow globe feature or magic ball feature on the top but the design language here for me is, but I think of something that would be sold at a Disney gift shop more than I think of something that would you'd pick up at a hardware ",
+    "looksLike": "I imagine it in a typical fairies magic wand. I imagine the length could be around 16 inches but not more the volume of the one needs to be able to fit all of the components and the soil moisture sensor is again just kind of really using the existing format of what you'd expect from a soil moisture sensor."
+  },
+  "decidedAt": "2026-11-26T10:03:28.698Z"
+}

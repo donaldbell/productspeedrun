@@ -1,0 +1,11 @@
+leo-gpt-image-2.6-sunburst / openai/gpt-image-2.6-sunburst
+cost: 44 API credits
+revised from: 2-concept/leo-gpt-image-2.6-sunburst-20261125-183252.jpg
+feedback: Make the wand longer by extending the base downward, so the multifunction button sits about halfway along the wand's total length. Redraw the wand on the right to match the design of the wand in the user photo on the left. Rotate the text on the display 180° so it reads correctly when the wand is held in the right hand.
+refs: 2-concept/leo-gpt-image-2.6-sunburst-20261125-183252.jpg
+
+Edit this image. Change only this: Make the wand longer by extending the base downward, so the multifunction button sits about halfway along the wand's total length.
+Redraw the wand on the right to match the design of the wand in the user photo on the left.
+Rotate the text on the display 180° so it reads correctly when the wand is held in the right hand.
+
+Keep everything else exactly as it is: the composition and framing, the product's shape, proportions and features, the colours, materials, lighting, drawing style and any text. Don't add, remove or move anything else.

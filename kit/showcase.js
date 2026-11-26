@@ -55,8 +55,11 @@ for (const btn of document.querySelectorAll("[data-orbit]")) {
   btn.addEventListener("click", () => {
     const mv = document.querySelector(btn.dataset.target);
     if (!mv) return;
-    mv.cameraOrbit = btn.dataset.orbit;
+    // Auto-rotate turns the model on a turntable, not the camera: square the model up first,
+    // or each view is off by however far it had spun.
     mv.autoRotate = false;
+    if (typeof mv.resetTurntableRotation === "function") mv.resetTurntableRotation(0);
+    mv.cameraOrbit = btn.dataset.orbit;
     btn.parentElement.querySelectorAll("[data-orbit]").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
   });
 }
