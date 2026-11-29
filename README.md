@@ -2,7 +2,7 @@
 
 **Product Speedrun** is a show about racing a randomly rolled product idea to a showcase-ready concept: an enclosure design, a circuit board and a product page. Everything the show designs is open, and this repository holds it.
 
-**See the products:** https://donaldbell.github.io/productspeedrun/
+**See the products:** https://opensourcevaporware.com/
 
 Every product here is a **design proposal**, not something you can buy. Nothing has been manufactured, and each page lists what we still don't know.
 
@@ -31,6 +31,6 @@ kit/                        the shared look of the product pages
 
 Hardware is under CERN-OHL-P v2, writing and images under CC BY 4.0, and code under MIT. Details are in [LICENSE](LICENSE), the full texts in [LICENSES/](LICENSES/), and who made each episode in [CREDITS.md](CREDITS.md).
 
-Credit line for reuse: *Based on Product Speedrun episode NNN by Donald Bell and &lt;guest&gt;, https://donaldbell.github.io/productspeedrun/*
+Credit line for reuse: *Based on Product Speedrun episode NNN by Donald Bell and &lt;guest&gt;, https://opensourcevaporware.com/*
 
 The name "Product Speedrun" and its logo aren't covered by these licences.

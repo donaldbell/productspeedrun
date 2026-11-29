@@ -7,7 +7,7 @@ Every episode's ideas are co-created by the hosts and that episode's guest, and 
 | 001 | Backpack Defender | Donald Bell (solo demo episode) | Not needed |
 | 002 | Gamer Guardian | Donald Bell and [Jordan Bunker](https://www.hierotechnics.com), a San Francisco Bay Area based prototype engineer, designer, artist and fabricator | By email, 31 Oct 2026 |
 
-Credit line: *Based on Product Speedrun episode NNN by Donald Bell and &lt;guest&gt;, https://donaldbell.github.io/productspeedrun/*
+Credit line: *Based on Product Speedrun episode NNN by Donald Bell and &lt;guest&gt;, https://opensourcevaporware.com/*
 
 ## Third-party work in the products
 

@@ -129,7 +129,7 @@ if (existsSync(PRODUCTS)) {
 // and a prompt that hands the whole project to any AI agent. Episode folders never carry it.
 const REPO = "donaldbell/productspeedrun";
 const GH = `https://github.com/${REPO}`;
-const SITE = "https://donaldbell.github.io/productspeedrun";
+const SITE = "https://opensourcevaporware.com";
 const ghTree = (rel) => `${GH}/tree/main/${enc(rel)}`;
 const ghBlob = (rel) => `${GH}/blob/main/${enc(rel)}`;
 const listDir = async (abs) => { try { return await readdir(abs, { withFileTypes: true }); } catch { return []; } };
