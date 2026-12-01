@@ -1,0 +1,6 @@
+leo-nano-banana-pro / gemini-image-2
+cost: 140 API credits
+widened from: 4-model/render-hero-gpt-image-2.6-sunburst-plantasia-set.jpg
+refs: 4-model/render-hero-gpt-image-2.6-sunburst-plantasia-set.jpg
+
+Extend this picture to a wider 16:9 frame. Keep everything already in it exactly as it is: the product, its shape, details, colours, materials and position, plus the lighting, the background and the style. Only continue the same scene out to the left and right so the wider frame looks natural, adding nothing that draws attention away from the product. No new text, labels or people.
